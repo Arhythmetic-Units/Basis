@@ -9,11 +9,15 @@
 
 namespace Basis {
 
+inline NVGcolor screenBackground() { return nvgRGB(12, 12, 16); }
+inline NVGcolor screenGrid() { return nvgRGB(46, 46, 57); }
+inline NVGcolor screenField() { return nvgRGB(39, 39, 45); }
+
 inline NVGcolor cyan() { return nvgRGB(23, 232, 237); }
-inline NVGcolor pink() { return nvgRGB(255, 115, 194); }
+inline NVGcolor pink() { return nvgRGB(255, 106, 170); }
 inline NVGcolor stripColor(int index) {
-    const NVGcolor colors[] = {nvgRGB(108, 179, 255), pink(), nvgRGB(122, 221, 147),
-                               nvgRGB(255, 187, 90), cyan()};
+    const NVGcolor colors[] = {nvgRGB(111, 197, 255), pink(), nvgRGB(112, 233, 190),
+                               nvgRGB(255, 179, 78), cyan()};
     return colors[index];
 }
 
@@ -56,7 +60,7 @@ struct Dial : rack::app::Knob {
         nvgBeginPath(vg);
         nvgCircle(vg, 0, 0, r * 0.78f);
         nvgFillPaint(vg, nvgLinearGradient(vg, 0, -r, 0, r,
-            nvgRGB(52, 56, 70), nvgRGB(22, 23, 31)));
+            nvgRGB(57, 57, 65), nvgRGB(22, 22, 26)));
         nvgFill(vg);
         nvgLineCap(vg, NVG_ROUND);
         nvgStrokeWidth(vg, Diameter >= 30 ? 2.f : 1.4f);
@@ -66,7 +70,7 @@ struct Dial : rack::app::Knob {
             nvgStrokeColor(vg, stroke);
             nvgStroke(vg);
         };
-        arc(maxAngle, nvgRGB(82, 89, 105));
+        arc(maxAngle, nvgRGB(94, 94, 105));
         if (angle > minAngle) arc(angle, color);
         nvgRotate(vg, angle);
         nvgBeginPath(vg);
@@ -102,12 +106,12 @@ struct Face {
     }
 
     Face(NVGcontext* context, bool dark, float width, const char* name) : vg(context) {
-        paper = dark ? nvgRGB(5, 6, 9) : nvgRGB(226, 230, 236);
-        ink = dark ? nvgRGB(244, 246, 250) : nvgRGB(17, 20, 28);
+        paper = dark ? nvgRGB(5, 5, 5) : nvgRGB(231, 231, 236);
+        ink = dark ? nvgRGB(242, 242, 245) : nvgRGB(16, 16, 18);
         accent = dark ? cyan() : nvgRGB(0, 101, 113);
         mod = dark ? pink() : nvgRGB(150, 26, 94);
-        surface = dark ? nvgRGB(18, 20, 27) : nvgRGB(247, 248, 251);
-        line = dark ? nvgRGB(52, 56, 68) : nvgRGB(181, 189, 200);
+        surface = dark ? nvgRGB(24, 24, 28) : nvgRGB(250, 250, 252);
+        line = dark ? nvgRGB(61, 61, 69) : nvgRGB(179, 179, 189);
         nvgSave(vg);
         rect(0, 0, width, 380, 4, paper);
         nvgSave(vg);
@@ -122,11 +126,23 @@ struct Face {
         auto font = APP->window->loadFont(rack::asset::plugin(pluginInstance, "res/LiberationSans-Bold.ttf"));
         nvgFontFaceId(vg, (font ? font : APP->window->uiFont)->handle);
         nvgTextAlign(vg, NVG_ALIGN_CENTER | NVG_ALIGN_MIDDLE);
-        nvgTextLetterSpacing(vg, 1);
         nvgSave(vg);
-        nvgTranslate(vg, width / 2, 11);
-        nvgScale(vg, 1.15f, 1);
+        nvgTranslate(vg, width / 2, 9);
+        nvgTextLetterSpacing(vg, 1.5f);
         label(0, 0, name, 16, ink);
+
+        // The site spectrum runs under the name. Keep the same span at every HP.
+        const NVGcolor stops[] = {
+            nvgRGB(255, 179, 78), pink(), nvgRGB(170, 135, 255),
+            nvgRGB(111, 197, 255), nvgRGB(112, 233, 190), nvgRGB(225, 231, 125)
+        };
+        for (int i = 0; i < 5; ++i) {
+            const float x = 12 * i - 30;
+            nvgBeginPath(vg);
+            nvgRect(vg, x, 8, 12, 2);
+            nvgFillPaint(vg, nvgLinearGradient(vg, x, 8, x + 12, 8, stops[i], stops[i + 1]));
+            nvgFill(vg);
+        }
         nvgRestore(vg);
         nvgTextLetterSpacing(vg, 0);
     }

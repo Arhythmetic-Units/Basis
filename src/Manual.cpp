@@ -24,14 +24,6 @@ struct Guide : Basis::Face {
           amber(dark ? nvgRGB(255, 187, 90) : nvgRGB(153, 80, 0)) {
         nvgLineCap(vg, NVG_ROUND);
         nvgLineJoin(vg, NVG_ROUND);
-        for (int sign : {-1, 1}) {
-            stroke({{270.f + sign * 149, 11}, {270.f + sign * 243, 11}}, accent);
-            for (int i = -2; i <= 2; ++i) {
-                float x = 270 + sign * (135 + 4 * i);
-                float h = 5 - 2 * std::abs(i);
-                stroke({{x, 11 - h}, {x, 11 + h}}, accent);
-            }
-        }
         group(4, 22, 148, 282);
         group(157, 22, 226, 282);
         group(388, 22, 148, 282);

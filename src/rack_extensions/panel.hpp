@@ -30,21 +30,14 @@ struct Pascal {
         void draw(const DrawArgs& args) override {
             Face face(args.vg, dark, box.size.x, "PASCAL");
             const auto ink = face.ink;
-            const auto accent = face.accent;
             const auto paper = face.paper;
-            for (float x : {97.f, 203.f}) {
-                for (int i = 0; i < 3; ++i) {
-                    float h = 2 + 1.5f * i;
-                    face.rect(x + (x < 150 ? 4 : -4) * i - 1, 11 - h, 2, 2 * h, 1, accent);
-                }
-            }
             face.group(3, 21, 144, 147);
             face.group(3, 171, 144, 100);
             face.rect(9, 229, 132, 1, 0, face.line);
             face.cvBank();
             face.group(153, 21, 144, 147);
             face.group(153, 171, 144, 100);
-            face.rect(154, 228, 142, 42, 4, nvgRGB(7, 13, 21));
+            face.rect(154, 228, 142, 42, 4, screenBackground());
             for (int i = 0; i < 4; ++i) {
                 const float x = Layout::extraKnob(4 + i).x;
                 face.rect(x - 13, 242.5f, 26, 1, 0, nvgRGB(153, 174, 193));

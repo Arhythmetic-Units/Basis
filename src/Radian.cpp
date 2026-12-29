@@ -230,7 +230,7 @@ struct Scope : widget::Widget {
             const float radius = count == 1 ? 3.5f : 4.5f;
             nvgBeginPath(vg);
             nvgCircle(vg, x, v, radius + 0.6f);
-            nvgFillColor(vg, nvgRGB(7, 13, 21));
+            nvgFillColor(vg, Basis::screenBackground());
             nvgFill(vg);
             for (int k = 0; k < count; ++k) {
                 nvgBeginPath(vg);
@@ -267,12 +267,12 @@ struct PanelDesign {
         bool dark = settings::preferDarkPanels;
         void draw(const DrawArgs& args) override {
             Basis::Face f(args.vg, dark, 180, "RADIAN");
-            f.rect(3, 21, 174, 61, 5, nvgRGB(7, 13, 21));
+            f.rect(3, 21, 174, 61, 5, Basis::screenBackground());
             for (int i = 1; i < 4; ++i)
-                f.rect(10 + 40 * i, 25, 1, 38, 0, nvgRGB(28, 48, 60));
-            f.rect(8, 44, 164, 1, 0, nvgRGB(28, 48, 60));
+                f.rect(10 + 40 * i, 25, 1, 38, 0, Basis::screenGrid());
+            f.rect(8, 44, 164, 1, 0, Basis::screenGrid());
             for (int x : {4, 79, 134})
-                f.rect(x, 66, x == 4 ? 73 : x == 79 ? 53 : 42, 15, 3, nvgRGB(24, 40, 54));
+                f.rect(x, 66, x == 4 ? 73 : x == 79 ? 53 : 42, 15, 3, Basis::screenField());
             f.group(3, 85, 174, 112);
             const char* controls[] = {"Rate", "Ratio", "Spread", "Orbit", "Shape", "Skew", "Curve", "Warp"};
             for (int i = 0; i < 8; ++i)

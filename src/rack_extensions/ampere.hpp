@@ -56,8 +56,8 @@ struct AmperePanel {
         void draw(const DrawArgs& args) override {
             Face f(args.vg, dark, 300, "AMPERE");
             f.group(94, 21, 112, 248);
-            f.rect(96, 23, 108, 128, 4, nvgRGB(7, 13, 21));
-            f.rect(96, 204, 108, 63, 4, nvgRGB(7, 13, 21));
+            f.rect(96, 23, 108, 128, 4, screenBackground());
+            f.rect(96, 204, 108, 63, 4, screenBackground());
             const char* middleNames[] = {"Mode", "Link", "View"};
             const char* names[] = {"Rise","Fall","Shape","Time CV","Depth","Target","Curve","Mass"};
             const char* buttons[] = {"Fire","Cycle","Freeze"};

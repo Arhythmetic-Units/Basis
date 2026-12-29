@@ -953,7 +953,7 @@ struct TapeDisplay : widget::Widget {
         nvgSave(vg);
         nvgBeginPath(vg);
         nvgRoundedRect(vg, 0, 0, 224, 76, 5);
-        nvgFillColor(vg, nvgRGB(4,6,10));
+        nvgFillColor(vg, Basis::screenBackground());
         nvgFill(vg);
         nvgRestore(vg);
     }
@@ -1112,7 +1112,7 @@ struct TapeDisplay : widget::Widget {
         bool active[] = {stock != 0, recall != 0, repeat || keep != 100, timing != 0, motion != 0};
         for (int i = 0; i < 5; ++i) {
             float x = tabEdges[i], width = tabEdges[i+1] - x;
-            bar(x, 59, width-1, 15, active[i] ? nvgRGB(19,54,61) : nvgRGB(27,34,45));
+            bar(x, 59, width-1, 15, active[i] ? nvgRGB(19,54,61) : Basis::screenField());
             text(x + width/2, 66, 9, i == 4 && motion == 2 ? marker : active[i] ? waveform : white,
                  captions[i], NVG_ALIGN_CENTER);
         }

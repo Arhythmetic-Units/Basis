@@ -35,15 +35,7 @@ struct HertzPanel {
             face.group(3, 126, 144, 144);
             face.cvBank();
             face.rect(60, 323, 88, 40, 5, ink);
-            nvgBeginPath(vg);
-            for (float sign : {-1.f, 1.f}) {
-                nvgMoveTo(vg, 75 + sign * 55, 15);
-                nvgLineTo(vg, 75 + sign * 47, 7);
-                nvgLineTo(vg, 75 + sign * 37, 7);
-            }
             nvgStrokeColor(vg, accent);
-            nvgStrokeWidth(vg, 2);
-            nvgStroke(vg);
             nvgBeginPath(vg);
             for (int i = 0; i <= 24; ++i) {
                 auto a = radial(i, 34), b = radial(i, i % 6 ? 36 : 39);
