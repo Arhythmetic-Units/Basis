@@ -6,12 +6,12 @@ manual_dir = manual-$(shell echo $(1) | tr A-Z a-z)
 manuals: check $(MODULES)
 
 panels:
-	mkdir -p panels
+	mkdir -p panels/light panels/dark
 	@set -e; for name in $(MODULES); do \
 		dir=manual-$$(echo "$$name" | tr A-Z a-z); \
 		magick "$$dir/img/$$name.png" -crop 2x1@ +repage -strip \
-			\( -clone 0 -write "panels/$$name-light.png" +delete \) \
-			\( -clone 1 -write "panels/$$name-dark.png" +delete \) null:; \
+			\( -clone 0 -write "panels/light/$$name.png" +delete \) \
+			\( -clone 1 -write "panels/dark/$$name.png" +delete \) null:; \
 	done
 
 check:
@@ -25,8 +25,8 @@ check:
 		test -s "$$dir/img/$${name}Manual.png"; \
 		grep -Fq "docs/$$dir/img/$${name}Manual.png" ../README.md; \
 		for theme in light dark; do \
-			test -s "panels/$$name-$$theme.png"; \
-			grep -Fq "docs/panels/$$name-$$theme.png" ../README.md; \
+			test -s "panels/$$theme/$$name.png"; \
+			test "$$(grep -Fc "docs/panels/$$theme/$$name.png" ../README.md)" -eq 1; \
 		done; \
 		grep -Fq "https://github.com/Arhythmetic-Units/Basis/releases/latest/download/$$name.pdf" ../README.md; \
 	done
