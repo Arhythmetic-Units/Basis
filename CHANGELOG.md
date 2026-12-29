@@ -2,8 +2,11 @@
 
 ## Unreleased
 
+## 2.0.1 (2026-12-29)
+
 - All ten modules and their panel guides share a spectrum underline,
   neutral backgrounds and matching title lettering in both Rack themes.
+- The [module index](README.md) now suggests a patch for each instrument.
 
 ## 2.0.0 (2026-12-29)
 
