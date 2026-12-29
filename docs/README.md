@@ -30,10 +30,9 @@ run all four commands without Rack.
 3. After changing a module capture, install ImageMagick 7 if needed and
    run `make -C docs panels` from the repository root. Commit the capture
    and the updated [panel images](panels/). Check the [README](../README.md)
-   in both GitHub themes. Keep `hidden` and `style="display:none"` on the
-   light images so HTML previews show only the dark panels. GitHub strips
-   these attributes and uses the `#gh-light-mode-only` and
-   `#gh-dark-mode-only` fragments to select the panel.
+   in both GitHub themes. Use one `<picture>` per module in its
+   own section. Select the dark capture with `prefers-color-scheme: dark`
+   and use the light capture as the fallback image.
 4. Rebuild the manual. Check the cover, contents links, panel figures and
    page breaks. The [shared LaTeX style](latex/) crops the right half of
    each capture for dark panels and guides and the left half for the light

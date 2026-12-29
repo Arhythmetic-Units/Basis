@@ -1,22 +1,8 @@
 # Basis
 
 Basis is a free collection of modules for VCV Rack 2 by
-[ArhythmeticUnits](https://arhythmetic-units.com). Its two flagship modules
-are [Henry](#henry), a magnetic oscillator, and [Hertz](#hertz), an acid filter.
-
-<p align="center">
-  <a href="#henry">
-    <img src="docs/panels/Henry-dark.png#gh-dark-mode-only" width="200" alt="Henry in Rack’s dark theme">
-    <img src="docs/panels/Henry-light.png#gh-light-mode-only" hidden style="display:none" width="200" alt="Henry in Rack’s light theme">
-  </a>
-  <a href="#hertz">
-    <img src="docs/panels/Hertz-dark.png#gh-dark-mode-only" width="100" alt="Hertz in Rack’s dark theme">
-    <img src="docs/panels/Hertz-light.png#gh-light-mode-only" hidden style="display:none" width="100" alt="Hertz in Rack’s light theme">
-  </a>
-</p>
-
-Patch Henry’s **MAIN** into **IN A** on Hertz and listen to **LP**. Turn up
-**Drive** on Henry, then sweep **Cutoff** on Hertz to hear the extra harmonics.
+[ArhythmeticUnits](https://arhythmetic-units.com). Select a module for
+patch examples, controls and voltage ranges.
 
 | Module | Function | HP | Manual |
 | --- | --- | ---: | --- |
@@ -65,8 +51,10 @@ Compare the light and dark guides for
 ## Henry
 
 <p align="center">
-  <img src="docs/panels/Henry-dark.png#gh-dark-mode-only" width="300" alt="Henry with A and B windings, MAIN waveform and XY scope in Rack’s dark theme">
-  <img src="docs/panels/Henry-light.png#gh-light-mode-only" hidden style="display:none" width="300" alt="Henry with A and B windings, MAIN waveform and XY scope in Rack’s light theme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/panels/dark/Henry.png">
+    <img src="docs/panels/light/Henry.png" width="300" alt="Henry with A and B windings, MAIN waveform and XY scope in Rack’s light or dark theme">
+  </picture>
 </p>
 
 Connect **MAIN** to a VCA and play **V/OCT**. Henry starts with winding B
@@ -101,8 +89,10 @@ let the two pitches drift apart again.
 ## Hertz
 
 <p align="center">
-  <img src="docs/panels/Hertz-dark.png#gh-dark-mode-only" width="160" alt="Hertz panel in Rack’s dark theme">
-  <img src="docs/panels/Hertz-light.png#gh-light-mode-only" hidden style="display:none" width="160" alt="Hertz panel in Rack’s light theme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/panels/dark/Hertz.png">
+    <img src="docs/panels/light/Hertz.png" width="160" alt="Hertz panel in Rack’s light or dark theme">
+  </picture>
 </p>
 
 Hertz is a resonant acid filter. Patch a saw into **IN A** and listen to
@@ -161,8 +151,10 @@ shared VCA and **FM** control, or **Sub kick** for a 55 Hz drum.
 ## Pascal
 
 <p align="center">
-  <img src="docs/panels/Pascal-dark.png#gh-dark-mode-only" width="320" alt="Pascal panel in Rack’s dark theme">
-  <img src="docs/panels/Pascal-light.png#gh-light-mode-only" hidden style="display:none" width="320" alt="Pascal panel in Rack’s light theme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/panels/dark/Pascal.png">
+    <img src="docs/panels/light/Pascal.png" width="320" alt="Pascal panel in Rack’s light or dark theme">
+  </picture>
 </p>
 
 Pascal compresses or expands the full signal or three separate frequency bands.
@@ -283,8 +275,10 @@ output to ±5 V. Soft clipping approaches those limits gradually.
 ## Weber
 
 <p align="center">
-  <img src="docs/panels/Weber-dark.png#gh-dark-mode-only" width="256" alt="Weber panel in Rack’s dark theme">
-  <img src="docs/panels/Weber-light.png#gh-light-mode-only" hidden style="display:none" width="256" alt="Weber panel in Rack’s light theme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/panels/dark/Weber.png">
+    <img src="docs/panels/light/Weber.png" width="256" alt="Weber panel in Rack’s light or dark theme">
+  </picture>
 </p>
 
 Weber records and loops stereo audio. Play a phrase forward or backward,
@@ -398,8 +392,10 @@ nothing during **Rec** or **Dub**.
 ## Kirchhoff
 
 <p align="center">
-  <img src="docs/panels/Kirchhoff-dark.png#gh-dark-mode-only" width="450" alt="Kirchhoff panel in Rack’s dark theme">
-  <img src="docs/panels/Kirchhoff-light.png#gh-light-mode-only" hidden style="display:none" width="450" alt="Kirchhoff panel in Rack’s light theme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/panels/dark/Kirchhoff.png">
+    <img src="docs/panels/light/Kirchhoff.png" width="450" alt="Kirchhoff panel in Rack’s light or dark theme">
+  </picture>
 </p>
 
 Kirchhoff mixes four stereo channels. Patch a mono source to
@@ -452,8 +448,10 @@ The four arcs around **Drive** follow the strip peaks, clockwise from channel
 ## Ampere
 
 <p align="center">
-  <img src="docs/panels/Ampere-dark.png#gh-dark-mode-only" width="300" alt="Ampere panel in Rack’s dark theme">
-  <img src="docs/panels/Ampere-light.png#gh-light-mode-only" hidden style="display:none" width="300" alt="Ampere panel in Rack’s light theme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/panels/dark/Ampere.png">
+    <img src="docs/panels/light/Ampere.png" width="300" alt="Ampere panel in Rack’s light or dark theme">
+  </picture>
 </p>
 
 Ampere pairs two polyphonic function generators. Load **Gravity - Tidal
@@ -519,8 +517,10 @@ and patch **DIFF** to Kirchhoff’s **Pan CV**.
 ## Farad
 
 <p align="center">
-  <img src="docs/panels/Farad-dark.png#gh-dark-mode-only" width="224" alt="Farad panel in Rack’s dark theme">
-  <img src="docs/panels/Farad-light.png#gh-light-mode-only" hidden style="display:none" width="224" alt="Farad panel in Rack’s light theme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/panels/dark/Farad.png">
+    <img src="docs/panels/light/Farad.png" width="224" alt="Farad panel in Rack’s light or dark theme">
+  </picture>
 </p>
 
 Farad generates polyphonic envelopes that respond to velocity and recent
@@ -592,8 +592,10 @@ is shorter. **LAG** can continue to fall after **EOC**.
 ## Radian
 
 <p align="center">
-  <img src="docs/panels/Radian-dark.png#gh-dark-mode-only" width="190" alt="Radian waveform and phase controls in Rack’s dark theme">
-  <img src="docs/panels/Radian-light.png#gh-light-mode-only" hidden style="display:none" width="190" alt="Radian waveform and phase controls in Rack’s light theme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/panels/dark/Radian.png">
+    <img src="docs/panels/light/Radian.png" width="190" alt="Radian waveform and phase controls in Rack’s light or dark theme">
+  </picture>
 </p>
 
 Radian reads one waveform at four positions. The four dots on the wave match the
@@ -655,8 +657,10 @@ send two pulses to establish tempo.
 ## Coulomb
 
 <p align="center">
-  <img src="docs/panels/Coulomb-dark.png#gh-dark-mode-only" width="240" alt="Coulomb rhythm display and charge meters in Rack’s dark theme">
-  <img src="docs/panels/Coulomb-light.png#gh-light-mode-only" hidden style="display:none" width="240" alt="Coulomb rhythm display and charge meters in Rack’s light theme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/panels/dark/Coulomb.png">
+    <img src="docs/panels/light/Coulomb.png" width="240" alt="Coulomb rhythm display and charge meters in Rack’s light or dark theme">
+  </picture>
 </p>
 
 Patch Coulomb’s cyan and pink **STR** outputs to **STRIKE** on two
@@ -767,8 +771,10 @@ fixed approximation of the original pattern.
 ## Volt
 
 <p align="center">
-  <img src="docs/panels/Volt-dark.png#gh-dark-mode-only" width="240" alt="Volt’s two transfer curves and operation display in Rack’s dark theme">
-  <img src="docs/panels/Volt-light.png#gh-light-mode-only" hidden style="display:none" width="240" alt="Volt’s two transfer curves and operation display in Rack’s light theme">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/panels/dark/Volt.png">
+    <img src="docs/panels/light/Volt.png" width="240" alt="Volt’s two transfer curves and operation display in Rack’s light or dark theme">
+  </picture>
 </p>
 
 Volt shapes two signals independently, then combines them. Patch an LFO to **A
