@@ -13,9 +13,23 @@ playable, including patches saved before a control or mode was introduced.
     UI path. Read the closest test and the affected manual before changing
     behavior. Follow the [C++](docs/style-guides/cpp.md) and
     [Markdown](docs/style-guides/markdown.md) guides for the files you touch.
-3.  Work in this checkout. The Rack SDK or built Rack tree is the host
+3.  The Rack SDK or built Rack tree is the host
     dependency. Other plugin repositories are optional references. Keep
     credentials, local recordings and generated output out of Git.
+
+## Pull Request Workflow
+
+Direct pushes to `main` are blocked, including for administrators.
+
+1.  Fetch `origin/main` and create a focused branch from it for each new
+    change. Work in this checkout unless it contains unrelated work. In that
+    case, use a separate Git worktree. Keep follow-ups on the same PR branch.
+2.  After validation, review the staged diff, commit the requested changes,
+    push the branch to `origin` and open or update a GitHub pull request
+    targeting `main`.
+3.  Verify that CI started. The branch must be up to date with `main` and
+    pass the `test` and `metadata` checks before merging. Merge only when
+    explicitly requested.
 
 ## Preserve Rack Behavior
 
@@ -54,6 +68,7 @@ Keep compiled manuals in ignored build directories. If Rack or an audio
 device is unavailable, state which visual or listening checks remain.
 
 Run `git diff --check` and review the final diff. Report commands, outcomes,
-limitations and any unverified claims. Keep commits and pushes within the
-requested scope. Tagging, publishing a release and submitting to VCV Library
-are separate actions that each need explicit direction.
+limitations and any unverified claims. Include the commit, push result,
+pull request link and current CI status. Tagging, publishing a release and
+submitting to VCV Library are separate actions that each need explicit
+direction.
