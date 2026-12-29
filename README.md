@@ -1,13 +1,28 @@
 # Basis
 
 Basis is a free collection of modules for VCV Rack 2 by
-[ArhythmeticUnits](https://arhythmetic-units.com). Select a module for
-patch examples, controls and voltage ranges.
+[ArhythmeticUnits](https://arhythmetic-units.com). Its two flagship modules
+are [Henry](#henry), a magnetic oscillator, and [Hertz](#hertz), an acid filter.
+
+<p align="center">
+  <a href="#henry">
+    <img src="docs/panels/Henry-dark.png#gh-dark-mode-only" width="200" alt="Henry in Rack’s dark theme">
+    <img src="docs/panels/Henry-light.png#gh-light-mode-only" hidden style="display:none" width="200" alt="Henry in Rack’s light theme">
+  </a>
+  <a href="#hertz">
+    <img src="docs/panels/Hertz-dark.png#gh-dark-mode-only" width="100" alt="Hertz in Rack’s dark theme">
+    <img src="docs/panels/Hertz-light.png#gh-light-mode-only" hidden style="display:none" width="100" alt="Hertz in Rack’s light theme">
+  </a>
+</p>
+
+Patch Henry’s **MAIN** into **IN A** on Hertz and listen to **LP**. Turn up
+**Drive** on Henry, then sweep **Cutoff** on Hertz to hear the extra harmonics.
 
 | Module | Function | HP | Manual |
 | --- | --- | ---: | --- |
-| [Pascal](#pascal) | Compressor and expander | 20 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Pascal.pdf) |
+| [Henry](#henry) | Magnetic oscillator | 20 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Henry.pdf) |
 | [Hertz](#hertz) | Acid filter | 10 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Hertz.pdf) |
+| [Pascal](#pascal) | Compressor and expander | 20 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Pascal.pdf) |
 | [Weber](#weber) | Stereo tape machine | 16 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Weber.pdf) |
 | [Kirchhoff](#kirchhoff) | Four-channel stereo mixer | 31 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Kirchhoff.pdf) |
 | [Ampere](#ampere) | Coupled function generator | 20 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Ampere.pdf) |
@@ -15,7 +30,6 @@ patch examples, controls and voltage ranges.
 | [Radian](#radian) | Phase LFO | 12 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Radian.pdf) |
 | [Coulomb](#coulomb) | Rhythm generator | 16 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Coulomb.pdf) |
 | [Volt](#volt) | Dual voltage processor | 16 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Volt.pdf) |
-| [Henry](#henry) | Magnetic oscillator | 20 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Henry.pdf) |
 
 ## First patch
 
@@ -41,12 +55,108 @@ Check **View → Use dark panels if available** for dark panels and guides.
 Uncheck it for the light theme. Each PDF shows the dark panel on the cover
 and the light panel and guide on the last page.
 
-Compare the light and dark guides for [Pascal](docs/manual-pascal/img/PascalManual.png),
-[Hertz](docs/manual-hertz/img/HertzManual.png), [Weber](docs/manual-weber/img/WeberManual.png),
+Compare the light and dark guides for
+[Henry](docs/manual-henry/img/HenryManual.png), [Hertz](docs/manual-hertz/img/HertzManual.png),
+[Pascal](docs/manual-pascal/img/PascalManual.png), [Weber](docs/manual-weber/img/WeberManual.png),
 [Kirchhoff](docs/manual-kirchhoff/img/KirchhoffManual.png), [Ampere](docs/manual-ampere/img/AmpereManual.png),
 [Farad](docs/manual-farad/img/FaradManual.png), [Radian](docs/manual-radian/img/RadianManual.png),
-[Coulomb](docs/manual-coulomb/img/CoulombManual.png), [Volt](docs/manual-volt/img/VoltManual.png) and
-[Henry](docs/manual-henry/img/HenryManual.png).
+[Coulomb](docs/manual-coulomb/img/CoulombManual.png) and [Volt](docs/manual-volt/img/VoltManual.png).
+
+## Henry
+
+<p align="center">
+  <img src="docs/panels/Henry-dark.png#gh-dark-mode-only" width="300" alt="Henry with A and B windings, MAIN waveform and XY scope in Rack’s dark theme">
+  <img src="docs/panels/Henry-light.png#gh-light-mode-only" hidden style="display:none" width="300" alt="Henry with A and B windings, MAIN waveform and XY scope in Rack’s light theme">
+</p>
+
+Connect **MAIN** to a VCA and play **V/OCT**. Henry starts with winding B
+an octave above A. **Drive** squares off the two waves. **Edge** brings out
+short pulses when the cores change direction. Raise **Memory** to hold each
+reversal longer, then turn **Damp** to take the bite off the high end.
+
+**Couple** bends each oscillator with the other’s magnetic field. Turn left
+to reverse the feedback. **Bias** widens opposite halves of the two waves.
+**Ring** brings the product of A and B into **MAIN**. Plug another oscillator
+into **RING IN** to replace B in that product. **A** and **B** stay separate.
+The upper scope plots A against B. The lower one shows what reaches **MAIN**.
+Right-click Henry and select **Show DIFF and FIELD in place of waveform**
+to access the half-difference and the average magnetic field. Patching
+either output keeps both jacks visible.
+
+Try Rack’s **Randomize** while holding a note. It keeps **Pitch**, **Fine**,
+**Free ratio** and **Frequency pulling**. Patch **RATIO** to keep the knob
+setting too. The five starting points range from soft fundamentals to driven
+bass, hollow reeds, metallic tones and strong feedback.
+
+Click the ratio under the scope for fixed intervals or **Free ratio**.
+Try **Capture range** with **Frequency pulling** on. Raise **Couple** from zero
+to 10% to hear the beating stop. Right-click **Ratio** and enter `1.035` to
+let the two pitches drift apart again.
+
+**Open fifth**, **Reverse current**, **Iron reed**, **Glass wire** and
+**Split winding** explore the two cores and the multiplier. The
+[panel guide](docs/manual-henry/img/HenryManual.png) shows the signal path. The
+[manual](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Henry.pdf) covers CV scales and older patches.
+
+## Hertz
+
+<p align="center">
+  <img src="docs/panels/Hertz-dark.png#gh-dark-mode-only" width="160" alt="Hertz panel in Rack’s dark theme">
+  <img src="docs/panels/Hertz-light.png#gh-light-mode-only" hidden style="display:none" width="160" alt="Hertz panel in Rack’s light theme">
+</p>
+
+Hertz is a resonant acid filter. Patch a saw into **IN A** and listen to
+**LP**. Start at 350 Hz with **Resonance** at 80%, **Melt** at 60% and
+**Drive** at 35%. Send a short 0–10 V decay envelope to **VCA** and
+turn up **Accent** until each note opens with a sharp chirp.
+
+For tuned percussion, leave both audio inputs empty. Patch gates to
+**STRIKE**, set **Cutoff** near 180 Hz and **Resonance** to 94%, then listen to
+**LP**. Hertz samples the gate height at the rising edge (1–10 V) and
+rearms at 0.1 V or below. Strike enters after the VCA. Turn **Accent** down
+for a steady pitch or up for a descending chirp.
+
+Load **Four ringing strings** and send a mono melody to **V/OCT** with a gate
+per note to **STRIKE**. Each hit holds its pitch while the next one rings.
+Right-click Hertz and open **Strike rotation** to choose two or four voices
+mixed to mono. **Cutoff** and **FM** still move them together. Rotation
+defaults to off and only applies with both audio inputs empty and mono cables.
+
+Any polyphonic input gives you independent filters on all three outputs,
+up to 16 channels. Mono signals feed every channel. Try a mono saw with
+a chord on **V/OCT**, or use polyphonic **STRIKE** gates for a drum bank.
+The rings follow channel one or the most recent rotating voice.
+
+- **Damp** reduces resonance as the ladder stores energy. Turn it up
+  to shorten loud hits while letting quiet tails ring. At zero, Hertz
+  uses its original feedback response.
+- **Melt** pushes the input into saturation, softens the feedback unevenly
+  and bends the cutoff down as a note sustains. Modulate it with **MELT**.
+- **Accent** opens the cutoff on sudden increases in input level. Leave
+  space between notes for a stronger attack.
+- **Drive** distorts each output after filtering. At zero the extra
+  distortion is off. Raise it to flatten the resonant peaks and add grit.
+
+**Gain** trims **IN A** before adding **IN B** at unity. **VCA** controls the
+sum before filtering (0 V mutes, 10 V is unity, unpatched defaults to unity).
+**LP**, **BP** and **HP** provide simultaneous low-pass, band-pass and
+high-pass signals, soft limited to ±10 V. Bypass sends **IN A** to all three.
+
+**Cutoff** spans 20 Hz to 20 kHz. **V/OCT** tracks one octave per volt.
+**FM** adds exponential modulation with a bipolar amount control, up to
+one octave per volt. **RES** adds 10 percentage points per volt.
+**MELT** does the same at full positive **Depth**. Turn **Depth** left of
+center to invert the modulation.
+
+**Initialize** clears the tails, switches rotation off and starts at 1 kHz
+with 72% resonance, 25% **Melt** and 20% **Accent**. Release a held gate
+before the next strike. **Randomize** keeps **Gain**, **FM** amount, **Depth**
+and rotation. With **V/OCT** or **STRIKE** patched, or a rotating preset with
+no audio inputs, it also keeps **Cutoff** and respects zero **Accent**.
+
+The [factory preset guide](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Hertz.pdf#page=6) covers ten patches.
+Start with **Open ladder** for a clean sweep, **Envelope brass** for
+shared VCA and **FM** control, or **Sub kick** for a 55 Hz drum.
 
 ## Pascal
 
@@ -169,66 +279,6 @@ returns to unity first.
 Choose 1 ms or 10 ms of look-ahead to delay both audio paths while the
 detector responds immediately, or leave it off. Hard clipping limits the
 output to ±5 V. Soft clipping approaches those limits gradually.
-
-## Hertz
-
-<p align="center">
-  <img src="docs/panels/Hertz-dark.png#gh-dark-mode-only" width="160" alt="Hertz panel in Rack’s dark theme">
-  <img src="docs/panels/Hertz-light.png#gh-light-mode-only" hidden style="display:none" width="160" alt="Hertz panel in Rack’s light theme">
-</p>
-
-Hertz is a resonant acid filter. Patch a saw into **IN A** and listen to
-**LP**. Start at 350 Hz with **Resonance** at 80%, **Melt** at 60% and
-**Drive** at 35%. Send a short 0–10 V decay envelope to **VCA** and
-turn up **Accent** until each note opens with a sharp chirp.
-
-For tuned percussion, leave both audio inputs empty. Patch gates to
-**STRIKE**, set **Cutoff** near 180 Hz and **Resonance** to 94%, then listen to
-**LP**. Hertz samples the gate height at the rising edge (1–10 V) and
-rearms at 0.1 V or below. Strike enters after the VCA. Turn **Accent** down
-for a steady pitch or up for a descending chirp.
-
-Load **Four ringing strings** and send a mono melody to **V/OCT** with a gate
-per note to **STRIKE**. Each hit holds its pitch while the next one rings.
-Right-click Hertz and open **Strike rotation** to choose two or four voices
-mixed to mono. **Cutoff** and **FM** still move them together. Rotation
-defaults to off and only applies with both audio inputs empty and mono cables.
-
-Any polyphonic input gives you independent filters on all three outputs,
-up to 16 channels. Mono signals feed every channel. Try a mono saw with
-a chord on **V/OCT**, or use polyphonic **STRIKE** gates for a drum bank.
-The rings follow channel one or the most recent rotating voice.
-
-- **Damp** reduces resonance as the ladder stores energy. Turn it up
-  to shorten loud hits while letting quiet tails ring. At zero, Hertz
-  uses its original feedback response.
-- **Melt** pushes the input into saturation, softens the feedback unevenly
-  and bends the cutoff down as a note sustains. Modulate it with **MELT**.
-- **Accent** opens the cutoff on sudden increases in input level. Leave
-  space between notes for a stronger attack.
-- **Drive** distorts each output after filtering. At zero the extra
-  distortion is off. Raise it to flatten the resonant peaks and add grit.
-
-**Gain** trims **IN A** before adding **IN B** at unity. **VCA** controls the
-sum before filtering (0 V mutes, 10 V is unity, unpatched defaults to unity).
-**LP**, **BP** and **HP** provide simultaneous low-pass, band-pass and
-high-pass signals, soft limited to ±10 V. Bypass sends **IN A** to all three.
-
-**Cutoff** spans 20 Hz to 20 kHz. **V/OCT** tracks one octave per volt.
-**FM** adds exponential modulation with a bipolar amount control, up to
-one octave per volt. **RES** adds 10 percentage points per volt.
-**MELT** does the same at full positive **Depth**. Turn **Depth** left of
-center to invert the modulation.
-
-**Initialize** clears the tails, switches rotation off and starts at 1 kHz
-with 72% resonance, 25% **Melt** and 20% **Accent**. Release a held gate
-before the next strike. **Randomize** keeps **Gain**, **FM** amount, **Depth**
-and rotation. With **V/OCT** or **STRIKE** patched, or a rotating preset with
-no audio inputs, it also keeps **Cutoff** and respects zero **Accent**.
-
-The [factory preset guide](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Hertz.pdf#page=6) covers ten patches.
-Start with **Open ladder** for a clean sweep, **Envelope brass** for
-shared VCA and **FM** control, or **Sub kick** for a 55 Hz drum.
 
 ## Weber
 
@@ -837,42 +887,6 @@ keep both settings fixed.
   sweeps from **Min** through **Multiply** to **Max**.
 - **Carved steps** blends **Max** and the absolute difference between two
   staircases. Try unrelated LFOs on A and B.
-
-## Henry
-
-<p align="center">
-  <img src="docs/panels/Henry-dark.png#gh-dark-mode-only" width="300" alt="Henry with A and B windings, MAIN waveform and XY scope in Rack’s dark theme">
-  <img src="docs/panels/Henry-light.png#gh-light-mode-only" hidden style="display:none" width="300" alt="Henry with A and B windings, MAIN waveform and XY scope in Rack’s light theme">
-</p>
-
-Connect **MAIN** to a VCA and play **V/OCT**. Henry starts with winding B
-an octave above A. **Drive** squares off the two waves. **Edge** brings out
-short pulses when the cores change direction. Raise **Memory** to hold each
-reversal longer, then turn **Damp** to take the bite off the high end.
-
-**Couple** bends each oscillator with the other’s magnetic field. Turn left
-to reverse the feedback. **Bias** widens opposite halves of the two waves.
-**Ring** brings the product of A and B into **MAIN**. Plug another oscillator
-into **RING IN** to replace B in that product. **A** and **B** stay separate.
-The upper scope plots A against B. The lower one shows what reaches **MAIN**.
-Right-click Henry and select **Show DIFF and FIELD in place of waveform**
-to access the half-difference and the average magnetic field. Patching
-either output keeps both jacks visible.
-
-Try Rack’s **Randomize** while holding a note. It keeps **Pitch**, **Fine**,
-**Free ratio** and **Frequency pulling**. Patch **RATIO** to keep the knob
-setting too. The five starting points range from soft fundamentals to driven
-bass, hollow reeds, metallic tones and strong feedback.
-
-Click the ratio under the scope for fixed intervals or **Free ratio**.
-Try **Capture range** with **Frequency pulling** on. Raise **Couple** from zero
-to 10% to hear the beating stop. Right-click **Ratio** and enter `1.035` to
-let the two pitches drift apart again.
-
-**Open fifth**, **Reverse current**, **Iron reed**, **Glass wire** and
-**Split winding** explore the two cores and the multiplier. The
-[panel guide](docs/manual-henry/img/HenryManual.png) shows the signal path. The
-[manual](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Henry.pdf) covers CV scales and older patches.
 
 ## Support and contributions
 
