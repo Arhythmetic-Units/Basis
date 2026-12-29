@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- All ten modules and their panel guides share a spectrum underline,
+  neutral backgrounds and matching title lettering in both Rack themes.
+
 ## 2.0.0 (2026-12-29)
 
 The first public release of Basis for VCV Rack 2 includes ten modules,

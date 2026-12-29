@@ -24,13 +24,6 @@ struct Kirchhoff {
             const auto ink = face.ink;
             const auto accent = face.accent;
             const auto paper = face.paper;
-            // Four traces meet at each junction beside the title.
-            for (float x : {167.f, 298.f}) {
-                float start = x < 232 ? 19 : x;
-                face.rect(start, 11.5, 148, 1, 0, accent);
-                face.rect(x - 1, 6, 2, 12, 1, accent);
-                face.rect(x - 3, 9, 6, 6, 3, accent);
-            }
             const char* channels[] = {"1", "2", "3", "4"};
             for (int i = 0; i < 5; ++i) {
                 float x = center(i);

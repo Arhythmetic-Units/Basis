@@ -24,12 +24,6 @@ struct WeberPanel {
             face.group(4, 144, 232, 111);
             face.group(4, 258, 232, 47);
             face.rect(121, 311, 115, 51, 5, ink);
-            for (int s : {-1, 1}) {
-                for (int i = 0; i < 5; ++i) {
-                    float h = 6 - 2 * std::abs(2 - i);
-                    face.rect(119 + s * (43 + 4 * i), 11 - h, 2, 2 * h, 1, face.accent);
-                }
-            }
             const char* controls[] = {"Rec", "Dub", "Play", "Stop", "Loop", "Ping"};
             const char* knobs[] = {"Speed", "Position", "Length", "Drive"};
             const char* cv[] = {"LIN", "POS", "LEN", "DRV"};

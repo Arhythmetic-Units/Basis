@@ -311,7 +311,7 @@ struct Pattern : widget::TransparentWidget {
         nvgFontSize(vg, 8.5f);
         const auto dim = nvgRGB(184, 201, 216);
         auto badge = [&](float x, const char* label, NVGcolor color) {
-            rect(x - 25, 4, 50, 14, nvgRGB(24, 40, 54));
+            rect(x - 25, 4, 50, 14, Basis::screenField());
             nvgFillColor(vg, color);
             nvgText(vg, x, 11, label, nullptr);
         };
@@ -363,7 +363,7 @@ struct PanelDesign {
         bool dark = settings::preferDarkPanels;
         void draw(const DrawArgs& args) override {
             Basis::Face f(args.vg, dark, 240, "COULOMB");
-            f.rect(3, 21, 234, 52, 5, nvgRGB(7, 13, 21));
+            f.rect(3, 21, 234, 52, 5, Basis::screenBackground());
             f.group(3, 76, 234, 51);
             const char* master[] = {"Tempo", "Length", "Memory", "Couple", "Burst", "Leak"};
             for (int i = 0; i < 6; ++i) f.label(main(i).x, 118, master[i], 10, f.ink);

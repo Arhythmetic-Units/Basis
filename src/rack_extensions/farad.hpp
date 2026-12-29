@@ -26,7 +26,7 @@ struct FaradPanel {
 
         void draw(const DrawArgs& args) override {
             Face f(args.vg, dark, box.size.x, "FARAD");
-            f.rect(3, 21, 204, 70, 5, nvgRGB(7, 13, 21));
+            f.rect(3, 21, 204, 70, 5, screenBackground());
             const auto grid = nvgRGB(35, 47, 61);
             for (int i = 0; i <= 8; ++i) f.rect(10 + 23.5f * i, 39, 0.6f, 44, 0, grid);
             for (int i = 0; i <= 4; ++i) f.rect(10, 39 + 11 * i, 188, 0.6f, 0, grid);

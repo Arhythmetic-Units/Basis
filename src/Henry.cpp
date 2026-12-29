@@ -433,11 +433,11 @@ struct Panel {
         bool auxiliary = false;
         void draw(const DrawArgs& args) override {
             Basis::Face f(args.vg, dark, 300, "HENRY");
-            f.rect(3, 21, 294, 69, 5, nvgRGB(7, 13, 21));
+            f.rect(3, 21, 294, 69, 5, Basis::screenBackground());
             for (int i = 1; i < 6; ++i)
-                f.rect(6 + 48*i, 25, 1, 45, 0, nvgRGB(28, 48, 60));
-            f.rect(9, 47, 282, 1, 0, nvgRGB(28, 48, 60));
-            for (int x : {5, 152}) f.rect(x, 73, 143, 15, 3, nvgRGB(24, 40, 54));
+                f.rect(6 + 48*i, 25, 1, 45, 0, Basis::screenGrid());
+            f.rect(9, 47, 282, 1, 0, Basis::screenGrid());
+            for (int x : {5, 152}) f.rect(x, 73, 143, 15, 3, Basis::screenField());
             f.group(3, 93, 176, 57);
             f.group(181, 93, 116, 57);
             f.group(3, 152, 294, 58);
@@ -449,11 +449,11 @@ struct Panel {
                 f.label(input(i).x, input(i).y - 20, ports[i], 9, input(i).y > 260 ? f.mod : f.ink);
             f.rect(3, 314, 294, 49, 5, f.ink);
             if (!auxiliary) {
-                f.rect(108, 318, 128, 41, 4, nvgRGB(7, 13, 21));
-                f.rect(114, 338, 116, 1, 0, nvgRGB(28, 48, 60));
+                f.rect(108, 318, 128, 41, 4, Basis::screenBackground());
+                f.rect(114, 338, 116, 1, 0, Basis::screenGrid());
             }
             f.rect(239, 315, 56, 47, 4, Basis::cyan());
-            f.label(267, 355, "MAIN", 10.5f, nvgRGB(7, 13, 21));
+            f.label(267, 355, "MAIN", 10.5f, Basis::screenBackground());
             for (int i : {Henry::A, Henry::B, Henry::DIFF, Henry::FIELD}) {
                 if (!auxiliary && i >= Henry::DIFF) continue;
                 f.label(output(i).x, 355, outs[i], 10, f.paper);

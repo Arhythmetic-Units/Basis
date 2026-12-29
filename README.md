@@ -1,21 +1,21 @@
 # Basis
 
-Basis is a free collection of modules for VCV Rack 2 by
-[ArhythmeticUnits](https://arhythmetic-units.com). Select a module for
-patch examples, controls and voltage ranges.
+Basis brings ten free [Arhythmetic Units](https://arhythmetic-units.com)
+modules to VCV Rack 2. Select a module for a patch to try, or open its
+manual for controls and voltage ranges.
 
-| Module | Function | HP | Manual |
-| --- | --- | ---: | --- |
-| [Henry](#henry) | Magnetic oscillator | 20 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Henry.pdf) |
-| [Hertz](#hertz) | Acid filter | 10 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Hertz.pdf) |
-| [Pascal](#pascal) | Compressor and expander | 20 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Pascal.pdf) |
-| [Weber](#weber) | Stereo tape machine | 16 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Weber.pdf) |
-| [Kirchhoff](#kirchhoff) | Four-channel stereo mixer | 31 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Kirchhoff.pdf) |
-| [Ampere](#ampere) | Coupled function generator | 20 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Ampere.pdf) |
-| [Farad](#farad) | Envelope generator | 14 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Farad.pdf) |
-| [Radian](#radian) | Phase LFO | 12 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Radian.pdf) |
-| [Coulomb](#coulomb) | Rhythm generator | 16 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Coulomb.pdf) |
-| [Volt](#volt) | Dual voltage processor | 16 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Volt.pdf) |
+| Module | Function | Try this | HP | Manual |
+| --- | --- | --- | ---: | --- |
+| [Henry](#henry) | Magnetic oscillator | Couple two magnetic oscillators an octave apart | 20 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Henry.pdf) |
+| [Hertz](#hertz) | Acid filter | Strike the acid filter to play a ringing drum | 10 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Hertz.pdf) |
+| [Pascal](#pascal) | Compressor and expander | Compress the full mix or expand individual bands | 20 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Pascal.pdf) |
+| [Weber](#weber) | Stereo tape machine | Record a stereo loop and play it backward | 16 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Weber.pdf) |
+| [Kirchhoff](#kirchhoff) | Four-channel stereo mixer | Pan four stereo channels and share an effects send | 31 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Kirchhoff.pdf) |
+| [Ampere](#ampere) | Coupled function generator | Link two function generators to modulate two channel levels | 20 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Ampere.pdf) |
+| [Farad](#farad) | Envelope generator | Shape each envelope with velocity and residual charge | 14 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Farad.pdf) |
+| [Radian](#radian) | Phase LFO | Pan two channels with opposite phases of one LFO | 12 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Radian.pdf) |
+| [Coulomb](#coulomb) | Rhythm generator | Capture a phrase from two interacting rhythms | 16 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Coulomb.pdf) |
+| [Volt](#volt) | Dual voltage processor | Combine two voltages and blend between operations | 16 | [PDF](https://github.com/Arhythmetic-Units/Basis/releases/latest/download/Volt.pdf) |
 
 ## First patch
 

@@ -264,7 +264,7 @@ struct VoltPanel {
         bool dark = settings::preferDarkPanels;
         void draw(const DrawArgs& args) override {
             Basis::Face f(args.vg, dark, box.size.x, "VOLT");
-            const auto screen = nvgRGB(7, 13, 21);
+            const auto screen = Basis::screenBackground();
             for (int i = 0; i < 2; ++i) {
                 const float x = 120*i;
                 f.group(x+3, 21, 114, 220);
