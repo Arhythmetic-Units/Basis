@@ -1,7 +1,7 @@
 {
   "plugin": "ArhythmeticUnits-Basis",
   "model": "Kirchhoff",
-  "version": "2.2.0",
+  "version": "2.0.0",
   "params": [
     {"id": 0, "value": 0},
     {"id": 1, "value": -0.3},
