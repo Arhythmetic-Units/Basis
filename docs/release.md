@@ -21,13 +21,14 @@ candidate commit, platform, SDK version and test results with the release notes.
 From the root, follow [development setup](../CONTRIBUTING.md#development-and-testing)
 and [manual prerequisites](README.md). Run the plugin steps for each platform
 you plan to distribute. Save artifacts before rebuilding the package.
+On macOS, `COPYFILE_DISABLE=1` keeps AppleDouble metadata out of the archive.
 
 ```shell
 git status --short --branch
 git rev-parse HEAD
 make -j2
 make test
-make dist
+COPYFILE_DISABLE=1 make dist
 make -C docs
 ```
 
