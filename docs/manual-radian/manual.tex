@@ -1,0 +1,103 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\manualname}{Radian}
+\newcommand{\manualversion}{2.3.0}
+\usepackage{arhythmetic-manual}
+\begin{document}
+\guide{Phase LFO}{12}
+Radian reads one repeating wave at four positions. The colored dots on the display match the strips above outputs A through D. PH sends the master ramp. Click the fields below the wave or right-click the panel to select output ratios, wave family and seed.
+\begin{enumerate}
+\item Patch a sustained sound into Kirchhoff. Connect A to the channel's pan CV input. Leave Radian in BI for a slow sweep across the center.
+\item Patch C to the pan CV of a second channel. At the default Spread of $90^\circ$, C is half a cycle ahead of A. The sounds move in opposite directions.
+\item Turn Spread down to zero. The dots merge into one marker with four colored segments. Both sounds move together. Try $270^\circ$ to reverse the order of the four waves.
+\item Sweep Shape clockwise. Listen for the smooth movement to turn into a steady ramp, then a jump between two positions.
+\end{enumerate}
+\subsection{Follow a tape loop}
+Patch Weber's phase output into PH IN and A into a filter's modulation input. The sweep now follows the tape. Reverse playback to retrace the curve, or stop the tape to hold the filter at one point.
+\subsection{Initialize or Randomize}
+\control{Initialize}{Returns to a 1 Hz bipolar Classic sine in Quadrature, with $90^\circ$ between outputs. Clears phase, clock tracking and Orbit. Patched timing inputs still take priority.}
+\control{Randomize}{Keeps Rate, Ratio, the BI/UNI switch and master phase. Try several rolls to move between drifting curves, held steps and rhythmic pulses. Rhythmic settings clear Orbit drift for precise spacing. Use UNI when driving gate inputs.}
+\topic{Timing and phase}
+\flow{PH IN, CLK or Rate \go master phase \go PH\\[4pt]
+Output ratios \go Spread + Orbit \go Warp \go Wave \go A, B, C, D}
+\subsection{Choose a source}
+\control{Rate}{Leave PH IN and CLK empty for free running. The default is 1 Hz. Rate covers one cycle every 1024 seconds to 64 Hz. V/OCT doubles the frequency per volt within this range.}
+\control{CLK}{The first rising edge starts at zero. The second establishes the period. Radian keeps running at the last tempo between pulses and realigns on each edge. Unplug CLK to return to Rate.}
+\control{Ratio}{Divide or multiply the clock by 2, 3, 4, 6, 8 or 16. The center setting gives one cycle per pulse. With a quarter-note clock and division by four, one cycle spans a bar of 4/4.}
+\control{PH IN}{Overrides CLK and Rate. Each 10 V spans one cycle, wrapping at both ends. For example, $-2.5$ V and 7.5 V select the same point. Patch one Radian's PH into a second to share timing with different shapes.}
+\subsection{Control the playhead}
+\control{RST}{A rising edge sends the internal phase to zero, even while frozen. With a divided clock, send reset on a clock edge to mark the downbeat. Reset clears Orbit and starts the subharmonic count over. With PH IN patched, it leaves the external position intact.}
+\control{FRZ}{Hold high to stop the phase while leaving the shape and spacing controls live. Release to resume. External phase follows its current voltage immediately. Clock timing continues to be measured during a freeze.}
+CLK, RST and FRZ switch on at 1 V and rearm below 0.1 V.
+\topic{Ratios, Orbit and Warp}
+The Ratio knob sets the master tempo relative to CLK. Click the left display field to set the four playback speeds relative to that master. These speeds also apply to Rate and PH IN. Negative numbers run backwards.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\textbf{Pattern} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} \\
+\hline
+Quadrature & 1 & 1 & 1 & 1 \\
+Harmonic & 1 & 2 & 3 & 4 \\
+Subharmonic & 1 & $1/2$ & $1/3$ & $1/4$ \\
+Octaves & 1 & 2 & 4 & 8 \\
+Polyrhythm & 2 & 3 & 5 & 7 \\
+Pendulum & 1 & $-1$ & 2 & $-2$ \\
+\end{tabular}
+\end{center}
+\subsection{Move the spacing}
+\control{Orbit}{A keeps its selected speed. Orbit adds a moving offset to B, twice that offset to C and three times to D. At full right, B gains a quarter turn per master cycle. At halfway from center it gains a sixteenth. Turn left to subtract the same amounts. Return to center to park the offset or pulse RST to clear it.}
+For a slow stereo exchange, start in Quadrature with Spread at zero. Set Orbit to $+50\%$. A and C move together at first, oppose each other four cycles later and meet again after eight.
+\subsection{Bend each cycle}
+\control{Warp}{Bends the wave twice per turn. Start near center to slow some passages and speed up others. Beyond roughly $36\%$ either way, the wave doubles back briefly. Turn the other way to move the reversals. The master ramp keeps its timing.}
+Both ORBIT and WARP add 20 percentage points per volt. The dots show where each output reads the warped wave.
+\topic{Repeatable random modulation}
+Click Classic below the wave and choose Random. Select one of 16 seeds in the right field. Each seed gives eight repeating values shared by all four outputs. The patch saves the seed. The same positions on the curve always produce the same values.
+\subsection{From drift to steps}
+\control{Shape}{Fully left, the curve eases in and out of each value. At center it connects them with straight lines. Turn further right to introduce jumps. Fully right it holds each value until the next step.}
+\control{Skew and Curve}{Skew moves the midpoint of each transition. Curve bends the path between values. Both leave the eight anchor values intact and have no effect at full hold. Warp changes when the playhead reaches each value.}
+\subsection{Scrub a pattern with Weber}
+\begin{enumerate}
+\item Patch Weber's phase output to PH IN. Choose Random, Seed 12 and Subharmonic. Start with Warp and Orbit centered.
+\item Send A to a filter and B to pan. A reads the pattern once per loop. B takes two loops, C takes three and D takes four.
+\item Set Warp to $+34\%$ and Orbit to $+60\%$. Stop the tape, then roll it backwards. With the knobs held steady, the dots retrace their paths.
+\end{enumerate}
+Radian follows the shortest path between successive phase readings. A jump greater than 5 V in one sample counts as a wrap the other way. For repeatable jumps to arbitrary positions within a single loop, use Quadrature, center Orbit and pulse RST to clear previous drift.
+\topic{Factory presets}
+All nine presets run without a clock. Loading one restarts the playheads and clears Orbit drift. With CLK patched, send two pulses to establish tempo. PH IN still overrides CLK.
+\subsection{Slow Exchange}
+Send A and C to pan. They realign every eight cycles. With CLK each cycle lasts four beats.
+\subsection{Folded Pendulum}
+Send A and B to two filters for opposing ramps. Center Warp to remove the extra turns.
+\subsection{Cross Rhythms}
+Connect A through D to four envelope triggers. Each master cycle produces two, three, five and seven pulses respectively. With a quarter-note clock, the pattern repeats every four beats.
+\subsection{Tape Garden}
+Try the Weber patch on the previous page. Four smooth curves drift at different speeds. Stop Weber and adjust Warp to explore nearby values without advancing the tape.
+\subsection{Stepped Harmonics}
+A plays eight held values per master cycle. B, C and D play the same sequence at two, three and four times the speed. Try these unipolar outputs on mixer levels. Turn Shape left to glide between values.
+\subsection{Four Way Fade and Gate Relay}
+Patch Four Way Fade to four level inputs. With Skew at 50\%, the four voltages add to 10 V throughout the cycle. Gate Relay uses 25\% windows and Shape fully right to open A through D in turn. Narrow Skew for gaps or widen it for overlap.
+\subsection{Breathing Pair}
+Patch A and B to two level inputs. One opens as the other closes over eight seconds. C and D duplicate the pair. With a clock, the fade takes eight pulses for a full cycle.
+\subsection{Glass Staircase}
+Patch A and B to two filter cutoffs. Both step through the same eight values, with B two steps ahead. Turn Shape left to soften each change.
+\topic{Classic, Window and outputs}
+\control{Spread}{Sets the initial distance between neighbors from $0^\circ$ to $360^\circ$. In Quadrature at $90^\circ$ the outputs read positions 0, 1/4, 1/2 and 3/4 of the cycle when A starts. At $180^\circ$ the outputs form two pairs. At $360^\circ$ they coincide again. SPRD adds $36^\circ$ per volt.}
+\control{Shape}{Turn from sine through triangle to pulse. At the default settings the wave starts at its minimum. For a rising saw-like ramp, center Shape and turn Skew nearly fully clockwise.}
+\control{Skew}{Moves the peak from 1\% to 99\% of the way through the cycle. SKEW adds ten percentage points per volt.}
+\control{Curve}{Bends each ramp while keeping its endpoints fixed. Turn right to spend more time near the top and left to spend more time near the bottom. With a pulse, this changes the duty cycle. SHAPE and CURVE each take 5 V to travel from center to either end.}
+\subsection{Window}
+Choose Window in the middle display field. Skew sets how much of the cycle is active. Shape moves from a rounded fade through a triangle to a gate. Curve bends the sides of the fade.
+
+\subsection{Choose a voltage range}
+\control{BI}{A through D range from $-5$ to $+5$ V. Use this for pan, pitch bends or modulation around a knob setting.}
+\control{UNI}{A through D range from 0 to 10 V. Try these outputs on four Kirchhoff level inputs to fade between sources.}
+\control{PH}{Always 0 to 10 V. The ramp wraps once per master cycle. Warp, Orbit and output ratios leave it unchanged.}
+\subsection{Polyphony}
+The widest input sets the channel count for all five outputs, up to 16 voices. Mono inputs apply to every voice. The display follows the first voice.
+\topic{Panel guide and patch checks}
+\panelreference
+\subsection{Check the timing source}
+If Rate has no effect, unplug PH IN first and check CLK next. A steady external phase holds all four waves in place. For a quick test, monitor PH. A rising 0--10 V ramp confirms that the master is advancing. If PH moves and one wave appears flat, return Shape to sine and center Skew, Curve and Warp.
+\subsection{Recover the opposing pair}
+Unplug the inputs and initialize Radian. A and C now read opposite points of the same sine. To check cancellation, patch the bipolar pair into Volt at its default settings. Sum should stay near zero. Switch both waves to UNI and the sum should stay near 10 V.
+\links
+\end{document}

@@ -1,0 +1,112 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\manualname}{Hertz}
+\newcommand{\manualversion}{2.3.0}
+\usepackage{arhythmetic-manual}
+\begin{document}
+\guide{Acid filter}{10}
+Hertz sends one signal through a resonant ladder. A short note can chirp on the attack, bend down in pitch and break up as the resonance hits the output stage.
+\begin{enumerate}
+\item Patch a sawtooth to \textbf{IN A} and listen to \textbf{LP}. Start with Gain at 0 dB. Set Cutoff near 350 Hz and Resonance to 80\%.
+\item Patch a short 0--10 V decay envelope to \textbf{VCA}. Leave a gap between notes. Set Accent to 50\% to hear the filter snap open on each attack.
+\item Set Melt to 60\%. Lengthen the decay and listen for the peak to slide down as the note holds.
+\item Raise Drive from zero to 35\%. Compare LP with BP and HP. Lower the monitor level before pushing Drive further.
+\end{enumerate}
+\subsection{Follow the rings}
+The cyan lights show Melt, Cutoff and Resonance after CV. The cutoff ring shows the base setting before the internal bends from Accent and Melt.
+
+\subsection{Start fresh}
+Choose \textbf{Initialize} in Rack's module menu to clear ringing notes and switch Strike rotation off. Cutoff returns to 1 kHz, Resonance to 72\%, Melt to 25\% and Accent to 20\%. Gain is at unity, Depth at $+100$\%, and FM amount, Drive and Damp at zero. If a gate is already high, release it before striking again.
+
+\topic{Audio path and outputs}
+\flow{IN A \go Gain \\[3pt] Trimmed A + IN B \go VCA \go ladder \go LP, BP, HP}
+\subsection{Balance two sources}
+\control{IN A}{Gain ranges from silence to twice the input voltage (about $+6$ dB). At 0 dB the signal passes to the sum unchanged.}
+\control{IN B}{This input joins the sum at unity. Add a little noise here for a breathy edge, using an external attenuator to set its level. Turning Gain down isolates B.}
+\control{VCA}{An empty jack passes the sum at unity. With a cable connected, 0 V closes the input, 5 V passes half the voltage and 10 V passes all of it. Voltages outside this range stop at the nearest limit.}
+The VCA sits before the ladder. An envelope here changes how hard you drive it. Resonance can ring after the envelope closes. For a sharp cut at the end of a note, use a second VCA after the filter.
+\subsection{Choose a band}
+\control{LP, low-pass}{Keeps the lower part of the sound. Lower Cutoff to soften a bright oscillator without losing its fundamental.}
+\control{BP, band-pass}{Emphasizes a region around the cutoff. Sweep through noise to hear the filter's own character or follow a moving harmonic with V/OCT.}
+\control{HP, high-pass}{Removes low frequencies. Raise Cutoff on a drum loop to isolate the hats and the edges of the snare.}
+Drive acts on each band separately. The outputs block DC and soft limit toward $\pm10$ V. All three remain available together. Their levels and phases differ, so adding the bands can change the tone.
+\subsection{Play a chord}
+The widest input sets the channel count for LP, BP and HP, up to 16. Each channel has its own ladder, accent detector and strike. Mono signals feed every channel. Try a mono saw at IN A and a chord at V/OCT. The rings show channel one.
+\subsection{Compare with bypass}
+Rack bypass copies IN A directly to all three outputs. If you listen to several bands at once, lower the mixer first. IN B disappears in bypass.
+
+\topic{Shape the squelch}
+\subsection{A ringing low-pass}
+Four stages feed the resonance loop. LP comes from the third stage, giving it an 18 dB per octave slope. Turn Resonance up to hear a narrow peak move through the harmonics. Short bursts of noise make the ringing easy to hear.
+\control{Melt}{Turn clockwise to saturate the input and round off one side of the feedback signal sooner than the other. A loud note pushes the cutoff up on the attack, then pulls it below the knob setting as the note sustains. At zero, Melt leaves the cutoff alone.}
+\control{Accent}{Hertz compares a fast and a slow reading of the signal level after VCA. A sudden rise opens the filter. The effect fades as the slow reading catches up. Try alternating short notes with tied ones.}
+\control{Drive}{After filtering, each band has its own soft clipper. Start at zero to hear the resonance clearly. Raise Drive until the peaks flatten and higher harmonics come through. Gain changes how hard IN A hits the ladder. Drive acts on both inputs together.}
+
+\subsection{Play the ladder as a drum}
+Leave IN A and IN B empty. Listen to LP with Cutoff near 180 Hz, Resonance at 94\% and Drive at zero. Patch a gate sequence to STRIKE. Alternate 5 V and 10 V gates to hear softer and louder hits.
+\control{STRIKE}{The first sample at or above 1 V sets the strength, up to 10 V. Return to 0.1 V or below before the next hit. Holding the gate adds no sustain. The pulse enters after VCA, so it works even with VCA closed.}
+\control{Accent on strikes}{At zero, the pulse excites the ladder at the current cutoff. Turn up Accent to lift pitch and resonance briefly. The pitch drops back as the accent fades. Use V/OCT to play a bass line.}
+\control{Damp}{At zero the original feedback response is unchanged. Turn clockwise to reduce feedback when the ladder rings loudly. As the sound dies away, the full resonance returns. The resonance ring shows the setting before this change.}
+
+\subsection{Let notes overlap}
+Load \textbf{Four ringing strings}. Leave both audio inputs empty. Send a mono melody to V/OCT and gates to STRIKE. Each hit captures V/OCT on a different ladder. The fifth hit returns to the first ladder. Cutoff and FM move all the ringing notes together. The rings follow the latest hit.
+
+Right-click the panel and choose \textbf{Strike rotation} for two or four voices mixed to mono. Off restores continuous pitch tracking. Patching either audio input or a polyphonic cable suspends rotation. Switching between these modes clears the tails.
+
+\topic{Voltage control}
+\subsection{Track a keyboard}
+Cutoff spans 20 Hz to 20 kHz. Patch the same pitch CV to the oscillator and \textbf{V/OCT}. Each additional volt doubles the cutoff. Set Cutoff by ear against a low note, then play an octave up to check the relationship.
+\flow{Cutoff in Hz $\times\,2^{(\mathrm{V/OCT}+\mathrm{FM\ amount}\,\times\,\mathrm{FM\ volts})}$ \go center frequency}
+\textbf{FM} adds exponential modulation. The small FM knob starts at zero. Fully right gives one octave per volt and fully left reverses it. At $+50$\%, a 2 V envelope doubles the frequency. At $-50$\%, the same envelope halves it. The combined center stays between 20 Hz and 20 kHz.
+\subsection{Move the peak}
+\control{RES}{Adds 10 percentage points per volt to Resonance. Starting at 25\%, a 5 V gate raises it to 75\%. The range stops at 0 and 100\%. Changes are smoothed over roughly a millisecond.}
+\control{MELT}{Each volt adds 10 percentage points at full positive Depth. The Depth knob starts fully right. Center it to ignore CV or turn left to reverse the sweep. A full jump from end to end takes about 2 ms.}
+\subsection{Set the Melt range}
+With a triangle running from $-5$ to $+5$ V, set Melt to 50\%. Depth at $+100$\% covers the whole range. At $+50$\% it moves from 25\% to 75\%. Turn Depth left of center to reverse the motion.
+
+For a 0--10 V envelope, start with Melt at zero and Depth fully clockwise. Invert Depth and start with Melt fully clockwise to let each note begin clean and get rougher as it fades.
+
+\topic{Factory presets and Randomize}
+Right-click Hertz and load a factory preset. Keep the monitor low while switching patches. The suggested outputs below are starting points. All three bands remain live.
+
+\subsection{With an audio source}
+\control{Open ladder}{Send a harmonically rich oscillator to IN A. Listen to LP and slowly lower Cutoff from 4.2 kHz. With Melt, Drive and Accent off, you can hear the cutoff move without an envelope bend.}
+\control{Acid bass}{Patch a saw to IN A and short decay envelopes to VCA. Listen to LP. Alternate short and tied notes to bring out the 350 Hz squelch.}
+\control{Envelope brass}{Patch a pulse wave to IN A. Send one 0--10 V envelope to both VCA and FM. The cutoff rises from 240 Hz to about 2.2 kHz before the internal bends. Lengthen the attack for a softer swell at LP.}
+\control{Hollow fifths}{Send a C saw to IN A and its pitch CV to V/OCT. Listen to BP. With 0 V at V/OCT the 392 Hz center sits a fifth above middle C. Try C one octave lower to bring out its third harmonic.}
+\control{Reverse sweep}{Send a bright loop to IN A and a rising 0--10 V ramp to both FM and MELT. Listen to BP as the negative modulation depths pull the peak down and clean up the sound.}
+\control{Hat extractor}{Patch a full drum loop to IN A and listen to HP. Start at 5.6 kHz and lower Cutoff until the snare begins to come through.}
+
+\subsection{With STRIKE alone}
+Leave both audio inputs empty and patch gates to STRIKE. Try alternating 5 V and 10 V hits.
+\control{Sub kick}{Listen to LP. Accent sweeps the pitch toward 55 Hz. Increase Damp if the bass lingers across beats.}
+\control{Glass mallet}{Listen to BP for a bright, fixed-pitch hit near 1.05 kHz. Patch a melody to V/OCT. With rotation off, pitch slides move the ringing note.}
+\control{Twin toms}{Listen to LP and alternate 0 V and 1 V at V/OCT. Two voices take turns, bending toward 120 and 240 Hz.}
+\control{Four ringing strings}{Listen to LP. Play a quick arpeggio on V/OCT with a gate on each step. Four voices hold successive notes, starting at middle C for 0 V.}
+
+\subsection{Vary a patch}
+\textbf{Randomize} keeps Gain, FM amount, Depth and Strike rotation. With V/OCT or STRIKE connected, it also keeps Cutoff and leaves a zero Accent at zero. A rotating preset with both audio inputs empty gets the same protection. Otherwise Cutoff ranges from 180 Hz to 4.8 kHz.
+
+Strike patches favor higher resonance. Longer rings tend to get less damping and drive. For a steady pitch on strikes, set Accent to zero before randomizing. For audio, Melt can still bend the cutoff.
+
+\topic{Patches and troubleshooting}
+\subsection{A moving stereo pair}
+\begin{enumerate}
+\item Send a mono saw to IN A. Patch LP and HP to separate Kirchhoff strips, each at L/M. Pan them slightly apart.
+\item Set Cutoff near 800 Hz and Resonance around 40\%. Sweep Cutoff slowly. Listen for the balance to move as the harmonics change sides.
+\item Add BP on a third strip in the center. Raise its fader just enough to keep the middle audible. Check the mix in mono.
+\end{enumerate}
+\subsection{Open the filter with a drum loop}
+Feed the loop to Pascal IN. Select Detector for Pascal's ENV output and patch ENV to Hertz VCA. Feed noise to Hertz IN B and listen at BP. Set Cutoff around 2 kHz. Each drum hit lets a burst of noise into the filter. For longer swells, try Gain change on Pascal and adjust its Release.
+\subsection{Slide between notes}
+Run a pitch sequence with glide into an oscillator and patch its saw output to IN A. Send a copy of the pitch CV to V/OCT. Keep VCA open across a slide for a smooth transition. Close it briefly before the next note to bring back the accent.
+\clearpage
+\subsection{Checks at the panel}
+\panelreference
+\control{No strike}{Return STRIKE to 0.1 V or lower, then send at least 1 V. A high gate held through Initialize cannot trigger a fresh hit.}
+\control{Notes slide together}{Choose two or four voices under Strike rotation. Unplug both audio inputs and use mono cables. FM and the Cutoff knob still move all voices.}
+\control{Silent LP}{Unplug VCA, raise Gain and open Cutoff. A low cutoff can remove nearly all of a high note.}
+\control{FM has no effect}{Turn the FM knob away from center. Move Cutoff toward 1 kHz to give modulation room in both directions.}
+\control{Melt sticks at one end}{Watch the cyan light. Reduce Depth or move the base position away from the end of the range.}
+\control{Gain does nothing}{Check which input carries the sound. Only IN A passes through Gain.}
+\links
+\end{document}

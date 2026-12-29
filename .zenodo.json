@@ -1,0 +1,15 @@
+{
+  "title": "Basis: Modular Synthesis Tools for VCV Rack",
+  "upload_type": "software",
+  "description": "Basis is a collection of VCV Rack modules for dynamics, filtering, tape sampling, mixing, modulation, rhythm and synthesis. The GPL covers source code. See LICENSING.md for artwork and third-party terms.",
+  "creators": [
+    {
+      "name": "Kauten, Christian",
+      "affiliation": "Arhythmetic Units",
+      "orcid": "0000-0002-5703-4696"
+    }
+  ],
+  "license": "gpl-3.0-or-later",
+  "keywords": ["modular synthesis", "digital signal processing", "VCV Rack", "C++"],
+  "language": "eng"
+}

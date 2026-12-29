@@ -1,0 +1,134 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\manualname}{Weber}
+\newcommand{\manualversion}{2.3.0}
+\usepackage{arhythmetic-manual}
+\begin{document}
+\guide{Voltage-controlled stereo tape machine}{16}
+\begin{enumerate}
+\item Connect the two rightmost outputs to a stereo mixer. Use only the right-hand \textbf{L/M} jack for a mono mix.
+\item Drop a mono or stereo WAV, FLAC or MP3 on the panel, or click \textbf{+ LOAD}. To record instead, patch a voice to the leftmost \textbf{L/M} input, press \textbf{Rec}, play a phrase and press \textbf{Rec} again.
+\item Switch on \textbf{Loop}. Drag across the waveform to select a note. Drag inside the window to move the loop along the phrase.
+\item Turn \textbf{Speed} through zero to reverse the loop. Enable \textbf{Ping} to play back and forth. Add a little \textbf{Wow} and turn up \textbf{Drive} until the attack softens.
+\item Press \textbf{Stop} to silence playback. Save the patch to keep your recording.
+\end{enumerate}
+\subsection{Read the display}
+IN shows the start and LEN shows the duration at normal speed. Short windows show milliseconds. The white line tracks the head. The signed speed includes modulation. PAUSE means zero speed. PHASE in the header and PH beside LEN mean a cable controls the head. Click the five fields below the waveform to choose stock, recording history, overdub retention, trigger behavior and motion.
+
+\topic{Factory presets}
+Right-click Weber and open the preset menu. Load a file or record a take before or after choosing a preset. The presets contain settings only. Loading one ends any active pass and clears the rolling history. Looping presets start when audio is ready. Disconnect LOOP and PH to hear the examples as written.
+\subsection{Listen to a phrase}
+\control{01 Clean Loop}{Hear the whole take at normal speed with a 4 ms splice. Use this as a reference when comparing tape stocks.}
+\control{02 Half Speed Reel}{Play an octave lower for twice as long. Try a plucked chord and listen for the drift in its decay.}
+\control{03 Reverse Pendulum}{Start at the right edge of the middle half of the take. The head bounces between the quarter marks with Cassette color.}
+\control{06 Drifting Window}{Loop about a sixteenth of the take. Position, Length and Drive drift independently. Click Hold when a detail catches your ear.}
+\subsection{Patch a rhythm}
+\control{04 Eight Cuts}{Send gates to TRIG and 0--10 V to POS. Each hit plays one eighth of the take. See \textit{Play slices from a take} for a four-note pattern.}
+\control{05 Sixteen Steps}{Patch a clock to TRIG. Each pulse plays the next sixteenth. For one bar of audio, send sixteen pulses per bar. Press Play to return to the starting slice.}
+\control{09 Clocked Stutter}{Patch quarter notes to TRIG. You hear sixteenth-note repeats. Before the second tick, Weber treats the take as one bar of four beats. Move Position or patch POS to hop between them.}
+\subsection{Record a performance}
+\control{07 Last Four Seconds}{Patch audio to L/M, watch the pink bar fill and press Rec once after a phrase. The captured sound loops immediately.}
+\control{08 Fading Layers}{Record a take first. Press Dub with an input patched. Play a single note and turn down the source. Each pass retains 95\% and adds Reel color. Press Dub again to stop writing.}
+
+\topic{Record and overdub}
+\flow{Left and right inputs \go mix with retained layer \go record amplifier \go tape}
+\subsection{Start a take}
+Patch a mono source to the leftmost L/M. Connecting R records independent channels. Weber treats 5 V as full scale and limits stored audio to $\pm10$ V. Leave room for later layers.
+\control{Rec button}{In the default mode, press once to start and again to finish and play. Stop finishes silently. Rec requires a patched input. The display shows elapsed time and capacity.}
+\control{Monitor}{You hear the signal being written through Gain. Lower the original source on your mixer if you hear it twice. Stock and Drive affect the recording. Playback applies the current color again.}
+\control{Capacity}{2,880,000 stereo frames give 60 seconds at 48 kHz or 30 seconds at 96 kHz. Recording ends at capacity, on an engine rate change or when the inputs are disconnected.}
+\subsection{Catch a phrase after playing it}
+Click \textbf{Rec on the display} and choose 2, 4, 8 or 16 seconds. Weber keeps a rolling history on a spare reel. The pink line fills as audio comes in. Press the \textbf{Rec button} once to replace the current take with that recent audio and play it. If the line is only partly full, you get what is available. The window still applies.
+\par The spare reel starts over after capture, disconnection, changing the history length or changing the engine rate. It is limited to the same frame capacity as a take. Monitor your source separately while waiting. Select \textbf{Start a new take} to return to ordinary recording.
+\subsection{Save before replacing}
+\textbf{Rec and Dub cannot be undone.} Finish the pass and save a separate patch before replacing a take. Rack stores a stereo WAV inside the patch. The spare reel stays in memory only. Loading a file or choosing \textbf{Discard recorded take} replaces or removes the take. Initialize keeps it.
+
+\topic{Stock and sound-on-sound}
+\subsection{Choose a recording medium}
+Click the first display field. Each stock changes the record amplifier, playback response and sensitivity to Wow. These are voicings for Weber. A loaded file stays untouched. Recording prints the chosen color into the take. Switching back to Studio cannot undo earlier passes.
+\begin{center}
+\begin{tabular}{ll}\toprule
+Stock & What to listen for\\\midrule
+Studio & Clean at zero Drive and Wow.\\
+Reel & Broad treble, low bass lift and soft peaks.\\
+Cassette & Less top end, stronger compression and drift.\\
+Dictaphone & Thin bass, narrow treble and pronounced flutter.\\\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Add a layer}
+Press \textbf{Dub} with a recorded take at its original engine rate and an audio input patched. Play along. Each channel adds to its retained layer. Weber writes forward at normal speed across the entire take, including material outside the playback window. To layer on a file, play it from a second Weber into the recording inputs first.
+\par Click \textbf{Dub 100} in the display to choose how much of the previous signal survives each pass. At 100\%, old and new audio add together before saturation. At 0\%, the input replaces every frame it reaches.
+\subsection{Make a loop age}
+Choose Cassette, set retention to 95\% and select \textbf{Repeat until stopped}. The strip reads Dub+ 95. Press Dub and introduce a sound once. Leave the input patched and turn its source down. Each revolution loses a little level and passes through the record amplifier again. EOC pulses at the start of each extra pass.
+\par Press Dub to return to playback or Stop to finish silently. If you finish early, Fade blends the end of the new layer back into the previous pass over up to 2 ms. The rest of the take stays untouched. Set Fade to zero for a hard cut. On repeated passes the fade at the wrap affects only monitoring. Select \textbf{One pass} and 100\% to return to the defaults.
+
+\topic{Window and transport}
+\control{Position}{Sets the start as a percentage of the source. The window stops at the right edge without shrinking. Shorten Length before moving a full-length window.}
+\control{Length}{Turn clockwise from one frame to the whole source. The scale is exponential so short loops are easy to tune. At the minimum, repeating a single sample can produce a constant voltage.}
+\control{Waveform}{Scroll to zoom around the pointer up to $1024\times$. Drag across a full waveform to select. Drag inside to move, drag an edge to trim or Shift-drag to draw a new selection. Double-click to reset the window and zoom. Center POS and LEN depths for precise editing. Rack undo reverses a window edit.}
+\control{Play and TRIG}{Restart from the left edge for positive speeds and the right for negative. TRIG fires at 1 V and rearms at 0.1 V. At zero speed, the head waits for a direction.}
+\control{Loop}{Turning Loop on restarts playback. Turning it off lets the current pass finish. A LOOP cable takes control at 1 V or higher. Stop silences the head even with LOOP high. Use Play or a fresh trigger to restart.}
+\control{Ping}{With Loop on, the head reverses at each edge. Fade is inactive on these turns.}
+\control{Fade}{One-shots ramp at each end. At a rough join Weber briefly retraces the outgoing edge as the new pass begins. This takes up to 25 ms, capped at a quarter of the pass. Clean joins and very short loops skip the splice. Fade also smooths starts, stops, retriggers and window jumps for up to 2 ms. You can reverse through zero while a splice is in progress. Zero disables smoothing.}
+\control{EOC}{Sends a 10 V, 1 ms pulse at a wrap, a ping-pong turn or a natural end. Fast pulses can merge. Stop and retriggers do not send pulses.}
+\subsection{Time a repeat}
+A 500 ms window at $+2\times$ lasts 250 ms. Successive wraps stay 250 ms apart at any Fade setting. For a smooth join in a shorter selection, turn Motion off and center POS and LEN depth. Right-click Weber and select \textbf{Match nearby loop edges}. Weber searches up to 2 ms either way and moves both edges together, preserving pitch and length.
+
+\topic{Clock and motion}
+\subsection{Cut a phrase to a clock}
+Click \textbf{Free} on the display. Choose \textbf{Clock length} or \textbf{Clock length and snap position}. Patch a steady pulse into TRIG. The first two edges start playback and establish the interval. While waiting, Clock length uses the continuous Length scale. In snap mode the whole take stands in for four clock intervals.
+\par With Loop on, later ticks update the ruler and leave the motor running. With Loop off, each tick retriggers. Unplugging the clock or waiting ten seconds without a tick restores the same starting behavior until a new pair arrives.
+\par Turn Length or click the timing field to choose $1/8$, $1/4$, $1/3$, $1/2$, one, two or four intervals. The display shows the requested ratio. The window cannot exceed the source. In snap mode, marked by \#, Position selects the nearest complete slice. Dragging the waveform moves the slice. Return to Free for manual trimming.
+\par At a 500 ms clock interval, $1/2$ selects 250 ms of source. At $-2\times$ it takes 125 ms to play backward. There is no time stretching.
+\subsection{Let the tape wander}
+Select \textbf{Motion} then \textbf{Run}. Unpatched pink controls now vary Speed, Position, Length and Drive. Turn left for slow, independent drift. Turn right to choose a fresh offset at each trigger, wrap or ping-pong turn. Depth sets the range. Center removes the offset. Patch a cable to restore ordinary bipolar CV for that control.
+\par Start with LIN centered for steady pitch and Length below full. Turn POS slightly right and DRV left. Pink dots on the large knobs follow the internal variation. Speed depth defaults fully right, giving up to $\pm0.25\times$ per pass when Motion runs.
+\subsection{Keep a discovery}
+Click \textbf{Hold} to arrest the internal offsets while the tape plays. The knobs, external CV and Wow remain live. Click \textbf{Held} to resume with Run, remove variation with Off, or \textbf{Transfer held motion to knobs}. Transfer applies the offsets to the four controls and switches Motion off in one undoable edit. Save the patch to preserve a held variation.
+
+\topic{Play slices from a take}
+\subsection{Chop a bar into eight hits}
+Record a bar or load a drum loop. Turn Loop off, set Speed to normal and turn Position fully left. Click \textbf{Free} and choose \textbf{Select slice on trigger}. Click the same field again and choose 8. Patch a gate pattern to TRIG.
+\par The waveform now has eight equal parts. The display reads 1/8 for the first slice. Each gate plays one part. Turn Position to choose a different hit. Negative Speed plays the selected hit backward. Loop repeats just that slice between gates.
+\subsection{Sequence the order}
+Patch a sequencer into POS and turn its pink depth fully right. With Position at zero, each 1.25 V selects the next eighth. Try 0, 5, 2.5 and 7.5 V to hear slices 1, 5, 3 and 7. The top of the range selects the final slice.
+\par Weber reads Position and Length together at each trigger or Play press and holds them until the next hit. Speed and Drive remain live. Unplug TRIG to audition changes immediately.
+\subsection{Walk through the recording}
+Choose \textbf{Step slices on trigger}. The first pulse plays the slice at Position. Each new pulse adds one to the offset and wraps around the take. A $>$ marks this mode. Move Position to transpose the sequence along the recording. Press Play to restart at Position or Stop to reset silently.
+\par Length selects 32, 16, 12, 8, 6, 4 or 2 slices from left to right. Changing the count restarts the sequence at Position on the next hit. Very short recordings allow at most one slice per frame. Select \textbf{Restart on trigger} to return to free trimming.
+
+\topic{Voltage and tape color}
+\flow{Speed $\times\ 2^{\mathrm{V/OCT}}$ \go add LIN \go Wow \go playhead \go Drive \go Gain}
+\control{Speed}{Ranges from $-4\times$ to $+4\times$. Right-click for exact forward and reverse speeds or pause. Double-click for normal speed. Knob changes glide over 1 ms. A sustained pause fades to silence.}
+\control{V/OCT}{Each volt doubles speed without changing direction. A negative volt halves it. Pitch and duration change together.}
+\control{LIN}{The pink depth sets the signed response up to $1\times$ per volt. At Speed $+1\times$, V/OCT at $+1$ V and full positive LIN depth, $-2$ V on LIN pauses and $-3$ V runs backward at normal speed.}
+\control{POS, LEN and DRV}{At full positive depth, each volt moves the control by 10\% of knob travel. Turn the small knob left to invert or center it to ignore the cable. LEN follows the exponential knob scale.}
+\control{PH input}{The fourth bottom jack maps 0--10 V from the first to the last frame of the window. Patching starts direct playback. A held voltage holds a sample, which can produce DC. Speed, Wow, Fade and internal cycling are suspended. Stop and Play mute and resume the readout.}
+\control{PH output}{The first jack on the contrasting strip reports 0--10 V across the window. Reversing the head makes the voltage fall. It returns to zero when stopped.}
+\control{Drive}{Adds soft saturation with level compensation, a bass lift and treble loss that increases at low speed. For clean playback use Studio at zero Drive and Wow.}
+\control{Wow}{Adds slow pitch drift and faster flutter shared by both channels. Turn fully left for stable tuning.}
+\control{Gain}{Scales the final signal from silence to twice unity. The rightmost L/M carries the average of both channels unless R is connected.}
+
+\topic{Initialize, randomize and recover}
+\subsection{Return to a clean starting point}
+\control{Initialize}{Keep the file or take, finish any writing and return to the full window at normal speed. Studio, unity gain and a 1 ms fade are active. Motion, Loop, Ping, Wow and Drive are off. The rolling history, held offsets and clock measurement clear. A 2 ms fade smooths the change from the previous output, even with Fade at zero. Press Play to listen. A high LOOP gate or a patched PH input can resume playback immediately.}
+\control{Randomize}{Weber blends the new tape color in over 10 ms without moving the head. Stock, Drive and Wow vary together. If Wow is at zero, clock and slice modes or a cable at V/OCT or LIN keep it there. Fade varies from 0.5 to 2 ms for single hits or up to 8 ms for loops. A zero Fade stays at zero. Speed, Gain, the window, CV depths, transport and timing stay in place. Randomize leaves an active recording or overdub alone.}
+\control{Remove audio}{Right-click and choose Clear sample to unlink a file or Discard recorded take to remove a recording. Save a separate patch first if you want to keep the recording.}
+\subsection{Troubleshooting}
+\control{No sound}{Press Play. Check Gain, Speed and the source name. Unplug LIN and PH to rule out a held head. In Eight Cuts or Sixteen Steps, send a trigger for each hit.}
+\control{The window will not trim}{Choose Restart on trigger in the fourth display field. Center POS and LEN depths and turn Motion off. Double-click the waveform to show the whole source.}
+\control{The pitch is unexpected}{Center LIN depth and disconnect V/OCT. Double-click Speed and lower Wow. For older patches check Legacy linear V/OCT input in the module menu.}
+\subsection{Recover a file}
+Imported audio stays linked by path. Keep it with the project. Click the header to relink a moved file. Check that it is mono or stereo and fits the 256 MiB decoded limit. Use WAV or FLAC to avoid MP3 padding on exact loops.
+
+\topic{Patch ideas}
+\panelreference
+\subsection{Play a recorded note}
+Record a steady note. Loop its sustain, raise Fade until the seam disappears and patch a keyboard to V/OCT. Use a downstream VCA and envelope to articulate notes. Add a touch of Wow for movement.
+\subsection{Turn a phrase into an oscillator}
+Disable Ping and set Fade to zero. Shorten Length until a pitch emerges. A 5 ms loop repeats at 200 Hz at normal speed. Patch a slow triangle into POS and gently raise its depth. The window moves while the repeat period stays fixed.
+\subsection{Scratch and synchronize}
+Patch a 0--10 V triangle to PH. Its rising side reads forward and its falling side reads backward. Patch PH out into a second Weber's PH input to follow the same relative position in a different recording. Use an envelope instead of the triangle to shape a single gesture.
+\subsection{Trade rhythms}
+Load Eight Cuts. Patch a gate pattern from Coulomb to TRIG and a stepped 0--10 V signal from Radian to POS. Use a slower rate on Radian to repeat one slice several times before moving to the next.
+\links
+\end{document}

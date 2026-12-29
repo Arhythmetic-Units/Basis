@@ -1,0 +1,32 @@
+{
+  "plugin": "ArhythmeticUnits-Basis",
+  "model": "Ampere",
+  "version": "2.2.0",
+  "params": [
+    {"id": 0, "value": 3},
+    {"id": 1, "value": 0.34},
+    {"id": 2, "value": -5.321928},
+    {"id": 3, "value": -2.473931},
+    {"id": 4, "value": -1.358454},
+    {"id": 5, "value": -1.514573},
+    {"id": 6, "value": 0},
+    {"id": 7, "value": 0},
+    {"id": 8, "value": 1},
+    {"id": 9, "value": 1},
+    {"id": 10, "value": 0},
+    {"id": 11, "value": 0},
+    {"id": 12, "value": 1},
+    {"id": 13, "value": 1},
+    {"id": 14, "value": 0},
+    {"id": 15, "value": 0},
+    {"id": 16, "value": 0.5},
+    {"id": 17, "value": 0.5},
+    {"id": 18, "value": 0},
+    {"id": 19, "value": 0},
+    {"id": 20, "value": 3},
+    {"id": 21, "value": 4},
+    {"id": 22, "value": 0.56},
+    {"id": 23, "value": 0.38},
+    {"id": 24, "value": 1}
+  ]
+}

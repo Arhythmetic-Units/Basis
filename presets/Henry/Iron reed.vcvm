@@ -1,0 +1,47 @@
+{
+  "plugin": "ArhythmeticUnits-Basis",
+  "model": "Henry",
+  "version": "2.2.0",
+  "params": [
+    {
+      "id": 0,
+      "value": -2
+    },
+    {
+      "id": 1,
+      "value": 0
+    },
+    {
+      "id": 2,
+      "value": 4
+    },
+    {
+      "id": 3,
+      "value": 0.28
+    },
+    {
+      "id": 4,
+      "value": 0.43
+    },
+    {
+      "id": 5,
+      "value": 0.55
+    },
+    {
+      "id": 6,
+      "value": 0.84
+    },
+    {
+      "id": 7,
+      "value": 0.67
+    },
+    {
+      "id": 8,
+      "value": 0.19
+    },
+    {
+      "id": 9,
+      "value": 0.18
+    }
+  ]
+}

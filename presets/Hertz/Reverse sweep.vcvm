@@ -1,0 +1,17 @@
+{
+  "plugin": "ArhythmeticUnits-Basis",
+  "model": "Hertz",
+  "version": "2.2.0",
+  "params": [
+    {"id": 0, "value": -2.64385619},
+    {"id": 1, "value": -0.38},
+    {"id": 2, "value": 0.76},
+    {"id": 3, "value": 1},
+    {"id": 4, "value": 0.75},
+    {"id": 5, "value": -0.7},
+    {"id": 6, "value": 0.27},
+    {"id": 7, "value": 0},
+    {"id": 8, "value": 0.2}
+  ],
+  "data": {"strikeRotation": 0}
+}

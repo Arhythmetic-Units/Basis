@@ -1,0 +1,4 @@
+docs/manual-*/img/*.png binary
+src/dep/** linguist-vendored
+docs/** linguist-documentation
+presets/** -linguist-detectable

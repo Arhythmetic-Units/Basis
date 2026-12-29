@@ -1,0 +1,41 @@
+name: Basis Rack tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Rack dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libglu1-mesa-dev libx11-dev libasound2t64 libjack-jackd2-0 libpulse0 jq zstd
+      - name: Verify and extract Rack SDK
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://vcvrack.com/downloads/Rack-SDK-2.6.3-lin-x64.zip -o sdk.zip
+          echo "9571627becc12092c3279fc473e48dda62ca049b1d6158ee157996547568393d  sdk.zip" | sha256sum -c -
+          unzip -q sdk.zip
+          echo "RACK_DIR=$RUNNER_TEMP/Rack-SDK" >> "$GITHUB_ENV"
+      - name: Build, test and package
+        run: |
+          make -j2
+          make test
+          make dist
+          test -z "$(find dist -type f \( -iname '*.svg' -o -iname '*.pdf' -o -iname '*.png' \))"
+      - name: Verify packaged license notices
+        run: |
+          package="dist/$(jq -r .slug plugin.json)"
+          for notice in LICENSE LICENSING.md docs/licenses/CC-BY-NC-ND-4.0.txt docs/licenses/LiberationSans-OFL.txt docs/licenses/dr_libs-MIT-0.txt; do
+            test -s "$notice"
+            cmp "$notice" "$package/$notice"
+          done

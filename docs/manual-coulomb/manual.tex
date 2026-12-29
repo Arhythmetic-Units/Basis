@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\manualname}{Coulomb}
+\newcommand{\manualversion}{2.3.0}
+\usepackage{arhythmetic-manual}
+\begin{document}
+\guide{Rhythm Generator}{16}
+Coulomb plays two percussion parts. Charge accumulates between hits and each hit spends some of it. The two rows can compete for space or play together. Capture a phrase when you hear a pattern you want to keep.
+\begin{enumerate}
+\item Add two Hertz modules. Leave the audio inputs empty. Set resonance near 94\% on each and tune the first cutoff near 180 Hz and the second an octave higher. Monitor the two band-pass outputs through Kirchhoff.
+\item Send the cyan STR to the first Strike input and the pink STR to the second. Load \textbf{Seven against four} on Coulomb.
+\item Turn Couple fully left. Listen for gaps in one voice when the other plays. Sweep right until the attacks coincide.
+\item Set Length to 16, wait at least one bar and press Take. Leave Memory centered. The last 16 steps now repeat. Turn Memory clockwise for a new order on each pass.
+\end{enumerate}
+\subsection{Read the display}
+LIVE shows the latest pass. LOOP and a green Take light indicate a captured phrase. The number is the active step count. COUPLED or SPLIT shows the live routing. Follow the gold column across groups of four steps. Split bars mark bursts. The two meters show remaining charge.
+\subsection{Initialize or Randomize}
+\control{Initialize}{Clears the take and charge, restores Coupled mode and starts the same 16-step live groove at 120 BPM. With no inputs patched, A strikes on the first internal step. Use RST instead to keep a take.}
+\control{Randomize}{Keeps Tempo, Length and Split routing. One voice gets a longer tail and the other a short reply. On a take, Memory introduces live hits or shuffles the order. Center Memory and wait for the next loop to hear the original.}
+\topic{From charge to rhythm}
+\flow{Rate and EXC \go Charge \go Clock decision \go Burst \go Drain}
+\control{Rate and Leak}{Each Rate fills one reservoir. Leak removes energy from both between steps. When a voice goes quiet, look at its meter. Increase Rate or reduce Leak if the meter stays low. RATE CV offsets both knobs by ten percentage points per volt.}
+\control{Thresh}{On each step, charge relative to threshold sets the chance of a hit. Lower Thresh for more frequent hits. Within each group of four steps A favors the first and B favors the third. A higher charge also gives a stronger strike.}
+\control{Drain}{Sets the fraction of stored charge spent by a hit. A burst divides that cost among its strikes. Turn Drain up to leave room for rests, or down to make repeated hits more likely.}
+\subsection{Connect the two voices}
+Center Couple to let the rows decide independently. Turn left for competition. A lone hit takes charge from the other reservoir. Fully left, only one row can win a step. Turn right to share energy. A hit can bring in the other row even when its reservoir is empty. Fully right, both start together whenever either wins.
+\control{LINK}{Adds 20 percentage points per volt to Couple. With the knob at noon, patch a bipolar $\pm5$ V Radian wave here for a sweep between the two extremes.}
+\subsection{Split the clock}
+Load \textbf{Split current} or right-click and enable \textbf{Split clock between A and B}. Each live step goes to one voice. At noon, Couple favors the row with more charge relative to its threshold. Turn fully left for A or fully right for B. The rows keep separate reservoirs. Set Burst to zero for one strike per step. Send 0 V to VEL for rests. Take records the result.
+\subsection{Use an external source}
+Load \textbf{External sparks}. Both rates start at zero. Patch Weber audio to EXC A and adjust Thresh to pick out stronger accents. Rising energy of either polarity adds charge. Hits still land on the clock grid. Use EXC B for a second source.
+\topic{Clock, bursts and outputs}
+\panelreference
+\control{Tempo and CLK}{The internal clock plays sixteenths at 30--300 BPM. At 120 BPM each step lasts 125 ms. A cable at CLK gives one step per rising edge. Tempo supplies the first interval, then the previous interval sets burst timing. An early edge cancels any remaining repeats.}
+\control{Burst and Tail}{Excess charge allows up to four evenly spaced strikes per step. Each repeat keeps 78\% of the preceding strength. Tail lengthens the gate and envelope relative to the spacing. BST and the two TAIL inputs add ten percentage points per volt.}
+\control{STR and GATE}{STR sends a 0--10 V strike lasting 1 ms or one fifth of the spacing, whichever is shorter. GATE sends 10 V for a longer pulse that depends on Tail and strength. Use GATE for Farad and STR for Hertz.}
+\control{ENV and CHG}{ENV gives a curved 0--10 V decay. CHG continuously reports stored charge at 0--10 V. Load \textbf{Linked showers} and patch A's CHG to B's TAIL.}
+\control{VEL}{The input scales live strength from silent at 0 V to full at 10 V. Unpatched it gives full strength. The output holds A's latest strike strength.}
+\topic{Capture and variation}
+\control{Length}{Choose 1--32 steps. At 120 BPM a 16-step phrase lasts two seconds. A length of seven against a four-step beat brings the phrase back to the same beat position after four passes.}
+\control{Take and CAP}{Press Take or pulse CAP to latch the most recent steps, oldest first. Playback starts on the next clock. An early capture keeps only the available steps. The button lights while latched. Shorten Length to play the beginning, then increase it to restore the remaining steps. Press Take again to discard the take and resume live generation.}
+\subsection{Vary the playback}
+\control{Memory centered}{Replay both voices with the recorded velocities, subdivisions and tails. Tempo remains live. Try \textbf{Hertz call and response} or \textbf{Drifting offbeats} for a saved phrase.}
+\control{Left}{Replace a growing share of paired steps with fresh decisions. Fully left you hear live playing while the original take remains available.}
+\control{Right}{Shuffle the order of paired steps at the start of each pass. Both rows keep their hit counts. Center Memory to recover the original order at the next wrap. MEM adds 20 percentage points per volt.}
+\control{LOCK}{Hold high for a temporary loop. With a take already active, hold high to suppress variation. Save the patch to retain a latched take and random generator state. The playhead and charge meters restart on load.}
+\control{RST and LOOP}{Reset clears charge and cues step one on the next edge, including a simultaneous clock. LOOP sends a 10 V pulse on step one. Connect it to Radian RST to align modulation with the phrase.}
+\topic{Factory presets}
+Start with two Hertz voices as in the quick start. A lit Take button means the rhythm is already captured. Press Take to replace it with live generation.
+\subsection{Captured grooves}
+\control{Backbeat}{A plays the low part. B accents beats two and four with quieter notes in between. Use STR to hear the difference in strength. Try a little negative Memory for fills.}
+\control{Three over four}{A strikes every four steps and B every three. Both land together on step one of the 12-step loop. Patch LOOP to Radian RST to restart a sweep there.}
+\control{Hertz call and response}{Tune the pink voice higher and let it answer the cyan part. Shorten Length to eight for a tighter exchange.}
+\control{Drifting offbeats}{A 12-step take with shuffle already active. Center Memory to hear the recorded order on the next pass.}
+\subsection{Live generators}
+\control{Seven against four}{Count LOOP against a four-step beat. Raise Couple to join the voices as the accents shift.}
+\control{Linked showers}{Slow, synchronized bursts. Send A's CHG to B's TAIL and raise Burst for longer trains.}
+\control{Split current}{Each step picks a side. Patch Radian A to LINK and listen as its bipolar sine steers the pattern.}
+\control{External sparks}{Starts silent. Patch a drum loop or a pulse to EXC A or B. Raise Rate for a pulse underneath the incoming accents.}
+\subsection{Opening a 10 HP prototype patch}
+Allow six more HP. The old rhythm loads as a fixed approximation. HIT and REPLY now send strikes. Move those cables to GATE for sustained pulses. NEW toggles capture. Density, Shift and Evolve CV now drive Rate, Couple and Memory.
+\links
+\end{document}

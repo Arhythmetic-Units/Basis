@@ -1,0 +1,46 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\manualname}{Farad}
+\newcommand{\manualversion}{2.3.0}
+\usepackage{arhythmetic-manual}
+\begin{document}
+\guide{Envelope Generator}{14}
+Farad shapes each note according to its gate, strike velocity and the charge left by previous notes. Compare the cyan envelope to the dashed reference to see how the same settings respond to different playing.
+\begin{enumerate}
+\item Farad starts in Loop mode. Select ADSR and send a continuous tone into Hertz IN A. Patch Farad ENV to Hertz VCA. Hold Fire, wait for the level to settle and release it.
+\item Connect LAG to FM on Hertz. Raise the FM amount a little. The note opens before the filter reaches its brightest point.
+\item Patch DIFF to RES. Watch the cyan and pink traces. Resonance rises while cyan leads and falls below its starting point as pink lingers.
+\item Load \textbf{02 Afterglow}. Tap Fire quickly several times, then wait a few seconds before tapping again. Compare the first and last attacks.
+\end{enumerate}
+\subsection{Listen without playing notes}
+Load \textbf{01 Slow Motion}. The envelope cycles by itself. Send the bipolar output to Kirchhoff pan and watch the amber charge meter as each cycle adds energy.
+\topic{Gates, triggers and loops}
+\flow{GATE or TRIG \go Attack \go Decay \go Sustain \go Release}
+\control{ADSR}{Hold GATE or Fire to move through Attack and Decay to the sustain level. Release anywhere to start Release from the current voltage. TRIG restarts Attack from the current level. With the gate low, a trigger completes Attack and goes directly to Release.}
+\control{AD}{A rising edge at GATE or TRIG runs Attack and Decay once. A short pulse still reaches the peak. Use this for drum hits when the length of the incoming gate should have no effect.}
+\control{Loop}{Attack and Decay repeat continuously. Center Velocity, turn Charge fully down and set both stages to 250 ms with Time at unity. The cycle lasts half a second, giving a 2 Hz modulation source.}
+\control{Gated}{Hold a gate for repeated attacks and decays. Sustain sets the floor. Lower it to deepen the motion. Release the gate to start Release from the current point. Try \textbf{05 Tremolo Tail} and release the button at different heights.}
+\subsection{Adjust the four stages}
+Attack, Decay and Release range from 0.5 ms to 16.384 s on their dials. Initial values are 16 ms, 256 ms and 512 ms respectively. Sustain starts at 65\% of full level.
+\control{Rise and Fall}{Clockwise Rise delays the steep part of Attack. Clockwise Fall steepens the start of Decay and Release. Curvature leaves the stage times intact.}
+\control{Time}{Scale all three times together from $1/16$ to $16$ times their settings. Each additional volt on TIME doubles all three. A, D and R apply the same rule to one stage each. S adds ten percentage points per volt.}
+\topic{Charge and velocity}
+\subsection{Make a repeated note change shape}
+Turn up Charge. Each strike adds charge after reading what remains from earlier notes. Residual charge lengthens the next attack and decay. The meter drains between notes. With Charge fully down the reservoir clears. CHG adds ten percentage points per volt.
+\control{Velocity}{The VEL input accepts 0--10 V and defaults to 10 V. The knob sets sensitivity. Turn right for stronger notes to reach higher levels, attack faster, decay longer and sustain higher. Turn left to accent softer notes. At noon the incoming velocity has no effect.}
+\subsection{Compare the same phrase twice}
+\begin{enumerate}
+\item Patch Coulomb's A GATE to GATE and its VEL output to VEL. Capture a phrase on Coulomb and leave Memory centered for identical repeats.
+\item Load \textbf{03 Hammer}. Listen for the strongest notes and watch their attacks. Switch to \textbf{04 Ghost Notes} to bring the quiet notes forward.
+\item Turn Velocity back to noon. Turn up Charge alone to hear how closely spaced events soften the next attack.
+\end{enumerate}
+\subsection{Shape a roll}
+Load \textbf{06 Winding Down}. Hold Fire and vary VEL during the roll. Farad samples velocity at each new attack, including the start of a loop. Changing VEL halfway through a decay affects the following cycle. Try DIFF on resonance to emphasize the beginning of each repetition.
+\topic{Display and outputs}
+\panelreference
+The display covers about 1.26 seconds of voice one. The dashed BASE curve follows the notes with Charge and Velocity disabled. Cyan shows ENV and pink shows LAG. The widest input sets the voice count up to 16. A mono signal applies to every voice.
+\control{ENV and $\pm5$}{ENV spans 0--10 V. The bipolar jack subtracts 5 V. An envelope at rest therefore sends $-5$ V from that jack. Use ENV for a VCA and the shifted copy for modulation around a center setting.}
+\control{LAG}{This 0--10 V copy follows a rise faster than a fall. Charge lengthens the tail. Route it to a second VCA for a slower layer.}
+\control{DIFF}{ENV minus LAG spans $\pm10$ V. If ENV reaches 8 V while LAG is at 5 V, DIFF is $+3$ V. When ENV returns to zero and LAG still reads 2 V, DIFF is $-2$ V.}
+\control{EOC}{A 10 V pulse marks the end of Release or a completed AD cycle. It lasts 1 ms or half a loop, whichever is shorter. LAG can still be falling when the next module receives this pulse.}
+\links
+\end{document}

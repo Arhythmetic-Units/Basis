@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\manualname}{Volt}
+\newcommand{\manualversion}{2.3.0}
+\usepackage{arhythmetic-manual}
+\begin{document}
+\guide{Dual Voltage Processor}{16}
+Volt shapes two signals separately. The graphs show how input voltages map to output voltages. Use A OUT and B OUT for the individual results, DIFF for their difference and MATH for a blend between operations.
+\begin{enumerate}
+\item Patch Radian A to Volt A IN. Set Radian to unipolar for a 0--10 V wave. Send Farad ENV to B IN and put Farad in Loop.
+\item Click the operation display and choose Min. Connect MATH to a filter modulation input. Keep the modulation amount low at first.
+\item Listen to the smaller of the two voltages limit the sweep. Turn Operation from Min to Multiply. The envelope now scales the depth of the entire wave.
+\item Set Depth to 20\% and Operation back to Min. A 0--10 V ramp patched into CV now sweeps through Multiply to Max. Try the \textbf{Envelope intersection} preset to recall this range.
+\end{enumerate}
+\subsection{Check one channel}
+Initialize Volt. Patch a changing source to A IN. The dot follows a diagonal and A OUT follows the input. Double Scale and watch the diagonal steepen.
+\topic{Learn a voltage range}
+\panelreference
+\begin{enumerate}
+\item Choose $\pm5$ V for modulation around a center or 0--10 V for a unipolar destination. Start with Scale at 1 and Bias, Curve, Fold and Steps at zero.
+\item Hold Learn while the source travels through its full range. The header reports the lowest and highest values across all voices. The previous mapping keeps playing during capture.
+\item Release Learn. The two endpoints now reach the selected limits. Values outside the captured span stop at those endpoints before the other controls act.
+\end{enumerate}
+\subsection{Worked example}
+A source moving from 2 to 6 V has its midpoint at 4 V. With 0--10 V selected, 4 V produces 5 V. Switch to $\pm5$ V and the same input gives 0 V. Both settings use the same capture.
+\control{No range}{A span under 10 mV leaves the previous calibration intact. Try a longer capture or check the cable. Right-click the module to clear either channel's mapping. Both calibrations save with the patch.}
+\topic{Transfer curves and meters}
+\flow{Learned range \go Scale \go Bias \go Curve \go Fold \go Steps}
+The horizontal axis is input voltage and the vertical axis is output voltage. The dot follows voice one. In pitch mode the footer shows the key and output voltage. A learned range sets the starting span. Later stages can take the result beyond its limits.
+\control{Scale}{Multiply by any factor from $-2$ to $+2$. Set $-1$ for an inversion. Set zero to remove the input before adding a bias.}
+\control{Bias}{Add up to $\pm10$ V. With an empty input and no calibration, Bias alone supplies a constant. To reverse a 0--10 V envelope, set Scale to $-1$ and Bias to $+10$ V.}
+\control{Curve}{Turn left to lift small magnitudes or right to push them toward zero. The sign stays the same. The range switch sets the reference magnitude at 5 V or 10 V. Larger magnitudes pass this stage unchanged.}
+\control{Fold}{Turn up the drive to reflect the signal at the selected boundaries. The knob also blends in the reflected result. The bipolar setting folds around zero and the unipolar setting around 5 V.}
+\control{Steps}{Choose the number of equal intervals per 10 V. Zero disables rounding. A setting of 10 gives whole volts. At 120 each step is $1/12$ V, a semitone at 1 V/octave. The grid starts at zero.}
+\subsection{Measure the result}
+Click either graph to switch to that channel's output meter. Min and Max report the extremes, DC gives the mean and RMS gives the root mean square including DC. Each window covers 100 ms. A steady $-3$ V reads $-3$ V DC and 3 V RMS.
+\subsection{Polyphony}
+The widest input determines the channel count for all four outputs, up to 16. Mono cables feed every voice. Each channel learns a single range across voices so differences between voices survive calibration.
+\topic{Play a melody in thirds}\label{thirds}
+\flow{A IN \go Two independent curves \go Scale \go B shift}
+Load \textbf{Diatonic thirds}. Tune two oscillators to the same pitch and connect A OUT and B OUT to their 1 V/octave inputs. Leave B IN empty and patch a slow 0--1 V ramp to A IN. Listen to the interval change as the notes climb C major.
+
+\begin{center}
+\begin{tabular}{lcccccccc}
+\textbf{A OUT} & C & D & E & F & G & A & B & C \\
+\textbf{B OUT} & E & F & G & A & B & C & D & E \\
+\textbf{Semitones apart} & 4 & 3 & 3 & 4 & 4 & 3 & 3 & 4
+\end{tabular}
+\end{center}
+\subsection{Right-click settings}
+\control{Use A when B is unpatched}{Send the raw A input to both channels, including Learn. A cable in B IN takes over immediately. Try inverting B with its Scale knob to make the voices move in opposite directions. This routing also works for audio and envelopes.}
+\control{Pitch after Steps}{Choose a Scale and Root for both channels. The Scale knobs still control gain. Leave Steps at zero to snap directly to the nearest note, or turn it up to put an equal grid before the pitch stage. Zero volts corresponds to C. Choose Chromatic, Major, Natural minor, Dorian, Mixolydian, Major pentatonic, Minor pentatonic or Whole tone.}
+\control{B shift}{Move B up or down by as many as seven scale degrees after snapping. In major, $+2$ gives a third. In a pentatonic scale, $+5$ gives an octave. MATH and DIFF use the final pitches.}
+\subsection{Near a note boundary}
+Each voice holds its note until the signal moves five cents past the midpoint toward the next note. This keeps small fluctuations from rapidly alternating between two pitches. The graph shows the nominal midpoint and the dot follows the held output.
+
+Routing and pitch settings save with the patch. Initialize Volt to turn both features off.
+\topic{Arithmetic and operation CV}
+Click the display to select an exact operation. Turn Operation to blend neighboring results. At full positive Depth each volt advances one position. Negative Depth reverses the direction. The selection stops at either end. The display follows voice one.
+\begin{center}
+\begin{tabular}{cllr}
+\textbf{Position} & \textbf{Operation} & \textbf{MATH} & \textbf{Example} \\
+\hline
+0 & Sum & $A+B$ & 8 V \\
+1 & Mean & $(A+B)/2$ & 4 V \\
+2 & Min & Lower voltage & 2 V \\
+3 & Multiply & $AB/10$ & 1.2 V \\
+4 & Max & Higher voltage & 6 V \\
+5 & $|A-B|$ & Absolute difference & 4 V \\
+6 & $A-B$ & Signed difference & 4 V \\
+7 & Power & Signed power of A & 5 V \\
+\end{tabular}
+\end{center}
+The example uses processed A at 6 V and B at 2 V. Position 2.5 blends Min and Multiply equally, giving 1.6 V. DIFF remains at 4 V. Swap the inputs and DIFF becomes $-4$ V while the absolute difference stays positive.
+\control{Power}{Limit A to $\pm5$ V. Divide its magnitude by 5 V and raise the result to $2^{B/5}$ with B in volts. The exponent ranges from $1/4$ to 4. Restore the sign and multiply by 5 V. At B = 0 V the result follows A up to the limit.}
+\subsection{Initialize and Randomize}
+\control{Initialize}{With CV empty, A and B pass through at unity, MATH adds them and DIFF subtracts B from A. Depth returns to 100\%, so a patched CV still moves Operation. Both targets return to $\pm5$ V. Initialize clears Learn, restores the graphs and turns off pitch processing and input sharing.}
+\control{Randomize with pitch off}{One curve lifts small signals while the other attenuates them. Volt may add steps on one side or fold a bipolar signal. At $\pm5$ V, gain varies, polarity stays fixed and Bias returns to zero. At 0--10 V, Scale and Bias stay fixed to preserve envelope endpoints. With CV empty, Volt also picks an operation or halfway blend and sets Depth to 20\% or 50\%. Patch CV to keep Operation and Depth fixed.}
+\control{Randomize with pitch on}{Only B shift changes. Try it on Diatonic thirds while the melody runs. The key, both transfer curves and the operation stay fixed.}
+Both kinds of Randomize keep learned ranges, range switches, meter views and input routing.
+\topic{Factory presets}
+\subsection{One cable into A IN}
+Leave B IN empty for these patches. Plug in B to replace the shared source while keeping B's processing.
+\control{Diatonic thirds}{Play a 1 V/octave sequence. A follows C major and B plays two scale degrees above it. See the note table on page~\pageref{thirds}.}
+\control{Chromatic staircase and fifth}{Sweep a pitch slowly. Chromatic snaps A to semitones. B shifts up seven semitones after snapping. Randomize changes the interval and keeps A in tune.}
+\control{Pentatonic mirror}{Patch a $\pm5$ V triangle. A climbs one octave of C minor pentatonic while B descends. The saved ranges clamp the input at $\pm5$ V. Hold Learn on each channel to adapt to a different span.}
+\control{Envelope and inverse}{Use a $\pm5$ V LFO to crossfade two VCAs. A and B move in opposite directions between 0 and 10 V. Their sum stays at 10 V.}
+\control{Velocity curves}{Send a 0--10 V velocity signal. A lifts quiet strikes and B favors hard strikes. At 2.5 V in, A gives 5 V and B gives 0.625 V.}
+\control{Full-wave rectifier}{Patch a bipolar wave. Max compares the wave with its inverse, so MATH gives its absolute value. A sine produces two positive peaks per cycle.}
+\subsection{Separate sources into A IN and B IN}
+\control{Mid and side}{Feed left and right into A and B. MATH gives half the sum and DIFF gives half the difference. Centered sounds cancel on DIFF.}
+\control{Null test}{Compare a processed copy on B with the original on A. Match timing and gain. Listen to MATH for what changed.}
+\control{Envelope intersection}{Use two 0--10 V envelopes. A 0--10 V ramp on CV moves from Min through Multiply to Max after the two curves.}
+\control{Wavefold and ring modulate}{Patch audio to A and a bipolar modulator to B. Listen to MATH. Raise Fold on A to add harmonics before multiplication.}
+\control{Carved steps}{Try unrelated LFOs. MATH starts halfway between Max and absolute difference. Add a slow bipolar wave to CV to move between operations.}
+\links
+\end{document}

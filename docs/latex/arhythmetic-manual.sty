@@ -1,0 +1,99 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{arhythmetic-manual}[2026/09/30 Arhythmetic Units user manuals]
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[scaled=.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\RequirePackage{amsmath,microtype}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\RequirePackage[table]{xcolor}
+\definecolor{manualAccent}{HTML}{006875}
+\definecolor{manualInk}{HTML}{242424}
+\definecolor{manualMuted}{HTML}{555555}
+\definecolor{manualCover}{HTML}{DDDDDD}
+\RequirePackage{graphicx,adjustbox,booktabs,tabularx,longtable,array,tikz}
+\RequirePackage[margin=1in,headheight=18pt,headsep=18pt,footskip=28pt]{geometry}
+\RequirePackage{enumitem,fancyhdr,titlesec,needspace}
+\RequirePackage[font=small,labelfont=bf,labelsep=period]{caption}
+\RequirePackage[unicode,pdfpagelabels,colorlinks=true,linktoc=all,
+  linkcolor=manualAccent,urlcolor=manualAccent,bookmarksopen=true,
+  bookmarksdepth=2,pdfdisplaydoctitle=true]{hyperref}
+\RequirePackage{bookmark,hyperxmp}
+\hypersetup{pdftitle={\manualname\space User Manual | v\manualversion},
+  pdfauthor={Christian Kauten and contributors},
+  pdfsubject={Operating \manualname\space in VCV Rack 2},
+  pdfkeywords={Arhythmetic Units, Basis, \manualname, VCV Rack, user manual},
+  pdfpublisher={Arhythmetic Units},pdflang={en-US},keeppdfinfo=true,
+  pdflicenseurl={https://github.com/Arhythmetic-Units/Basis/blob/main/LICENSING.md}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlist{leftmargin=1.5em,itemsep=4pt,topsep=5pt,parsep=0pt}
+\renewcommand{\arraystretch}{1.22}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\emergencystretch=1em
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{1}
+\titleformat{\section}{\fontsize{18}{22}\selectfont\bfseries\color{manualInk}}{}{0pt}{}
+\titleformat{\subsection}{\fontsize{13}{16}\selectfont\bfseries\color{manualInk}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{16pt}{12pt}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
+\AddToHook{cmd/subsection/before}{\Needspace{5\baselineskip}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize Arhythmetic Units}
+\fancyhead[R]{\footnotesize\manualname\ / v\manualversion}
+\fancyfoot[L]{\footnotesize\textcolor{manualMuted}{\nouppercase{\leftmark}}}
+\fancyfoot[R]{\small\bfseries\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+% Dual-theme captures place the dark panel on the right.
+\newcommand{\darkpanel}[2]{\adjustimage{Clip={{.5\width} 0pt 0pt 0pt},#1}{img/#2.png}}
+\newcommand{\lightpanel}[2]{\adjustimage{Clip={0pt 0pt {.5\width} 0pt},#1}{img/#2.png}}
+\newcommand{\guide}[2]{%
+  \hypersetup{pageanchor=false}\thispagestyle{empty}\thispdfpagelabel{Cover}
+  \pdfbookmark[1]{Cover}{cover}\pagecolor{manualCover}
+  \begin{center}
+  \vspace*{10pt}
+  {\fontsize{42}{48}\selectfont\bfseries\MakeUppercase{\manualname}\par}
+  \medskip{\Large #1\par}
+  \vfill
+  \darkpanel{height=.52\textheight,max width=\linewidth}{\manualname}\par
+  \vfill
+  \includegraphics[width=.56\linewidth]{../latex/ArhythmeticUnits.pdf}\par
+  \bigskip Basis \manualversion\quad /\quad VCV Rack 2\quad /\quad #2 HP\par
+  \medskip\textbf{User manual}
+  \end{center}
+  \clearpage\nopagecolor\hypersetup{pageanchor=true}
+  \pagenumbering{arabic}\pdfbookmark[1]{Contents}{contents}\tableofcontents
+  \bigskip\section{Quick start}}
+\newcommand{\topic}[1]{\clearpage\section{#1}}
+\newcommand{\flow}[1]{\par\medskip
+  {\setlength{\fboxsep}{10pt}\colorbox{manualInk}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep}{\centering\small\color{white}\bfseries #1}}}\par\medskip}
+\newcommand{\go}{\enspace\textcolor[HTML]{60EBF0}{$\rightarrow$}\enspace}
+\newcommand{\links}{\vfill{\small
+  \href{https://github.com/Arhythmetic-Units/Basis}{Basis project}\quad /\quad
+  \href{https://github.com/Arhythmetic-Units/Basis/blob/main/LICENSING.md}{License and artwork credits}}}
+\newcommand{\control}[2]{\par\textbf{#1}\enspace #2\par}
+\AtBeginDocument{\raggedright}
+\newcommand{\panelreference}{%
+  \begin{center}
+  \darkpanel{width=.84\linewidth}{\manualname Manual}\par
+  {\small Search Rack for \textbf{\manualname\space Manual} to add this 36 HP guide.}
+  \end{center}}
+\AtEndDocument{%
+  \clearpage
+  \pdfbookmark[1]{Light panels}{lightpanels}
+  \markboth{Light panels}{}
+  \section*{Light panels}
+  In Rack's \textbf{View} menu, uncheck \textbf{Use dark panels if available}.
+  \begin{center}
+  \lightpanel{height=.40\textheight,max width=\linewidth}{\manualname}\par
+  \bigskip
+  \lightpanel{width=.84\linewidth}{\manualname Manual}\par
+  {\small Search Rack for \textbf{\manualname\space Manual} to add this 36 HP guide.}
+  \end{center}}

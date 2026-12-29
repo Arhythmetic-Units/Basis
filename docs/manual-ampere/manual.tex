@@ -1,0 +1,43 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\manualname}{Ampere}
+\newcommand{\manualversion}{2.3.0}
+\usepackage{arhythmetic-manual}
+\begin{document}
+\guide{Coupled Function Generator}{20}
+Ampere turns triggers into contours and smooths incoming voltages. Two channels can pass triggers, share a period, pull on one another or change each other's speed. The display tracks the first voice.
+\begin{enumerate}
+\item Open the Preset menu and choose \textbf{Gravity - Tidal drift}. Send two sustained sounds to separate Kirchhoff channels. Connect A and B to their level CV inputs.
+\item Watch the XY trace. A moves the dot horizontally, B vertically. When the trace follows the rising diagonal the two levels move together.
+\item Turn Link left to push the channels apart, then right to pull them together. Increase Mass on B and listen for the slower return.
+\item Patch CROSS to Hertz's Strike input. Listen for a hit when the louder channel changes. A held tie produces no repeated triggers.
+\end{enumerate}
+\subsection{Start with one channel}
+Both channels cycle together on initialization. Switch to Time view to see the rise and fall. For a single contour, disable Cycle on A, leave IN A empty and press Fire after the current cycle ends. A longer Fall gives you a short swell followed by a long fade.
+\topic{Contours and slew}
+\flow{IN or TRIG \go Rise and Fall \go Shape \go Response \go A or B}
+\control{IN A and IN B}{When a channel is idle it slews toward the input voltage. Try a stepped sequence. Raise Rise for a glide to higher notes and shorten Fall for an immediate return. Leave IN empty for a return to zero.}
+\control{Fire and TRIG}{Start a contour with a button press or a rising edge. A contour from rest climbs to 10 V and falls back to zero. Cycle repeats it. Disable Cycle to return to slewing after the last contour.}
+\control{Freeze and FRZ}{Hold a channel with its button or a high gate. In Lock the other channel can keep the clock moving. On release, the held output rejoins the common phase.}
+\subsection{Set the timing}
+Rise and Fall each span roughly 1 ms to 64 s on the dial. Start with the defaults of 125 ms up and 500 ms down. The pair takes 625 ms in Free with Link at noon. The effective limits after modulation are 0.5 ms and 120 s.
+\control{Time CV}{At full positive depth, $+1$ V at TIME doubles both durations and $-1$ V halves them. Center the depth to ignore the cable or turn it left to reverse the effect. Each side has its own depth.}
+\control{Shape}{Turn clockwise for a slower start to the rise. Listen to the shift in emphasis with Cycle on. The programmed durations stay fixed.}
+\subsection{Choose a response}
+Use Curve for a continuous bend or S-curve for eased ends. Steps divides the level into 32 intervals at center Shape and two at either extreme. Elastic overshoots a sudden change. Inertia carries the motion through a turn with less ringing. Increase Mass for slower spring motion in Elastic, Inertia and Gravity.
+\topic{Five ways to connect A and B}
+The Mode knob selects the interaction. The pink bar shows the effective Link setting. LINK adds ten percentage points per volt, so $+2.5$ V moves a centered knob to 75\%.
+\control{Free}{The channels run independently. Link scales both durations from a quarter to four times their dial values. Noon leaves them unchanged. Try \textbf{Free - Staircase and spring} and compare the transitions in Time view.}
+\control{Relay}{Fire one side to start a handoff. At full left both start together. At noon the second starts at the first peak. At full right it waits for the end of the fall. A busy channel finishes before accepting the handoff. Enable either Cycle to repeat. Try \textbf{Relay - Pass the peak} and watch for amber marks in Phase view.}
+\control{Lock}{A sets the period. B divides that period according to its own Rise and Fall proportions. Link delays B by up to one turn. Either trigger restarts the pair. Load \textbf{Lock - Quarter turn} and send DIFF to pan. With a one-second cycle and Link at 25\%, B trails A by 250 ms.}
+\control{Gravity}{Each output follows its target on a spring. Left of noon the springs repel each other, right of noon they attract. At noon only the individual springs act. Try \textbf{Gravity - Elastic collisions} and change one Mass at a time.}
+\control{Couple}{Depth on A controls how B changes A's rate. With positive B, positive Depth speeds A up and negative Depth slows it down. Select Rise, Fall or Both with Target. The reverse path has its own controls. Link sets the overall strength, up to an eightfold rate change at 10 V. Try CROSS in \textbf{Couple - Push and pull} as a percussion clock.}
+\topic{Outputs and scope}
+\panelreference
+\subsection{Read the traces}
+View selects two seconds of history. XY shows the relationship between the channels. Time overlays A in cyan and B in pink. Phase plots level against progress, marking starts in white and handoffs in amber. Negative signals expand the scale from 0--10 V to $\pm10$ V.
+\control{A and B}{The individual functions stop at $\pm10$ V. Mono inputs feed all active voices, up to 16. EOC sends a 1 ms, 10 V pulse at the end of each programmed fall. A spring can keep moving after EOC.}
+\control{MEAN and DIFF}{MEAN gives $(A+B)/2$. DIFF gives $A-B$ and can reach $\pm20$ V. With A at 8 V and B at 4 V, the outputs are 6 V and 4 V.}
+\control{MIN, MAX and MULT}{MIN follows the lower voltage and MAX the higher. MULT gives $AB/10$ with voltages in volts, so B at 5 V halves A.}
+\control{CROSS}{A 1 ms, 10 V pulse marks each reversal of order across the $\pm25$ mV dead band. Small movements around equality stay quiet.}
+\links
+\end{document}

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use Basis in research, cite this software and include the release version or commit you used."
+type: software
+title: "Basis: Modular Synthesis Tools for VCV Rack"
+authors:
+  - family-names: Kauten
+    given-names: Christian
+    affiliation: Arhythmetic Units
+    orcid: "https://orcid.org/0000-0002-5703-4696"
+repository-code: "https://github.com/Arhythmetic-Units/Basis"
+license: GPL-3.0-or-later
+keywords:
+  - modular synthesis
+  - digital signal processing
+  - VCV Rack
+  - C++

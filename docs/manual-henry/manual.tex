@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\manualname}{Henry}
+\newcommand{\manualversion}{2.3.0}
+\usepackage{arhythmetic-manual}
+\begin{document}
+\guide{Magnetic Oscillator}{20}
+Henry starts with two magnetic windings an octave apart. Each winding bends the other oscillator's phase. You can listen to the strength of the magnetization or bring out short pulses where it changes fastest.
+\begin{enumerate}
+\item Connect \textbf{MAIN} to a VCA and monitor at a low level. Play V/OCT from your keyboard and open the VCA with an envelope.
+\item Turn Ring down. Sweep Edge slowly. Listen for the sound changing from a broad, buzzing tone to a hollow pulse. Push up Memory and repeat.
+\item Bring Ring back up. Listen for the other pitches that appear as the two waves multiply. Watch the lower display change while the top trace holds its shape.
+\item Try Rack's Randomize while holding a note. Pitch and Fine stay put. Patch RATIO to keep the Ratio knob setting too.
+\end{enumerate}
+\subsection{Read the two displays}
+The upper display plots A horizontally and B vertically on the first voice. Cyan and pink mark successive halves of a short recording. The dots sit midway along each half. Old traces fade for up to 180 ms. The lower display shows MAIN over the same time window. Right-click the panel to swap this waveform for DIFF and FIELD.
+
+Click the left field to pick an A:B interval before CV. The display includes CV and shows the target before pulling. Click either field or right-click the panel to switch on Free ratio or Frequency pulling. Both options save with the patch.
+
+\topic{Shape the interaction}
+\panelreference
+\control{Couple}{Each field shifts the other winding's phase. Center disconnects the feedback. Turn left for inverted coupling and right for positive coupling. Try small movements around center, then push farther for rougher sounds.}
+\control{Bias}{Broaden the positive half of one wave and the negative half of the other. Move away from center to bring out even harmonics.}
+\control{Drive}{Push both cores from rounded waves toward a square shape. Start with Open fifth and listen to A alone.}
+\control{Edge}{At zero you hear magnetization. Turn up to emphasize its rate of change. At high settings the voice sends pulses as the cores switch direction.}
+\control{Memory}{Hold the magnetization until the incoming wave moves far enough in the opposite direction. Higher settings leave longer flat sections and sharper transitions.}
+\control{Damp}{Soften the high end and slow down the fields that bend each oscillator. Try it with high Couple and Edge.}
+\control{Ring}{Blend the product of A and B into MAIN for sum and difference frequencies. A little of the original tone stays in the mix. RING IN substitutes an external signal for B in the multiplier. Ring leaves the individual A and B outputs unchanged.}
+
+\topic{Tune by ear}
+\subsection{Hear the capture range}\label{capture}
+Load \textbf{Capture range} and monitor MAIN. The preset tunes B 1.5\% above A and enables Free ratio and Frequency pulling. Leave RING IN, FM and the sync inputs empty.
+\begin{enumerate}
+\item Center Couple. With V/OCT unplugged the two pitches are about 4 Hz apart. Listen for four swells each second and watch the XY loop turn.
+\item Increase Couple slowly to 10\%. Henry speeds one carrier up and slows the other down. The beating slows and stops as both settle near 264 Hz.
+\item Leave Couple in place. Right-click Ratio and type 1.035. The two oscillators slip out of lock. Bring Ratio back to 1.015 to hear them settle together again.
+\item Click the right display field and turn off Frequency pulling. The phase modulation remains, but the carriers now run at their separately tuned rates.
+\end{enumerate}
+\control{Free ratio}{The number is B's rate divided by A's. Enter 1.5 for a fifth or 0.5 for an octave below. You can also type an A:B pair from the interval menu. Turning the knob or patching RATIO sweeps continuously on a logarithmic scale between adjacent fixed intervals. One volt still moves one interval position.}
+\control{Frequency pulling}{Couple sets the strength of the interaction. Near unison positive settings favor alignment and negative settings favor opposing phases. The display reports the selected behavior even outside the capture range. At a fixed setting, the capture range is about 24\% of the slower rate times the magnitude of Couple. At 10\% coupling, try detuning by less than 2.4\%.}
+\control{Changing intervals}{Henry smooths ratio changes over a few milliseconds while preserving phase and core memory. The glide affects the ratio knob, menu and CV. Pitch, FM and hard sync remain immediate.}
+\control{High notes}{The core model runs at four times the sample rate. Henry reduces feedback and softens sharp transitions at high pitches. Strong drive, coupling and hysteresis make that taper start sooner.}
+
+\topic{Tuning and patch points}
+\control{Pitch and Fine}{A starts one octave below middle C. Center Pitch and Fine for middle C. Pitch covers five octaves on either side. Fine adds up to one semitone in either direction. Both oscillators stop increasing in frequency at 40\% of the sample rate. At that limit the selected ratio may no longer hold.}
+\control{V/OCT and FM}{One volt at V/OCT raises both pitches an octave. FM is linear with respect to the tuned frequency. At $+5$ V both rates double. At $-5$ V and below the phase accumulators stop.}
+\control{Ratio}{Turn the knob or add one volt per step. The choices in order are 4:1, 3:1, 2:1, 3:2, 4:3, 1:1, 3:4, 2:3, 1:2, 1:3 and 1:4. Fixed mode rounds to the nearest step. Both modes stop at either end.}
+\control{SYNC A and SYNC B}{A rising signal at 1 V resets only the corresponding phase. Return to 0.1 V or below to rearm. The magnetic state persists.}
+\control{COUPLE, BIAS, DRIVE, EDGE, MEM and DAMP}{Each volt adds 20 percentage points up to the knob limits. The lower row accepts audio-rate modulation.}
+\control{RING IN}{Plug in an audio signal up to $\pm5$ V. Start with Ring above halfway and monitor MAIN. Negative voltages invert the product.}
+\subsection{Outputs}
+A and B carry the individual processed windings. MAIN combines them with more weight on A, adds the ring product and rounds off the peaks. Outputs are DC blocked, nominally $\pm5$ V and limited to $\pm6$ V. The widest input sets the voice count up to 16. Mono inputs apply to every voice.
+
+Right-click the module and choose \textbf{Show DIFF and FIELD in place of waveform} for two more taps. DIFF sends $(A-B)/2$. FIELD sends the average of the two damped magnetic fields. Either cable keeps both jacks visible.
+\subsection{Older patches}
+The jacks keep their IDs. MAIN now occupies SUM, FIELD replaces FLUX and RING IN replaces EXC. Check the old excitation cable before playing. Flux, Saturate, Loss and Excite settings now control Bias, Edge, Damp and Ring. These voices sound different from earlier builds.
+
+\topic{Explore new sounds}
+\subsection{Randomize on a held note}
+Set Pitch and Fine, then try Rack's Randomize several times. Each press chooses a family and varies seven tone controls together. Free ratio and Frequency pulling stay as you set them. With both on, Henry explores detuning around unison. A cable at RATIO keeps the current interval knob position in either mode.
+\control{Round tones}{Low drive and gentle feedback leave a clear fundamental. Increase Bias to bring out the second harmonic.}
+\control{Driven bass}{Drive pushes the cores toward saturation. Reduce Damp to bring back the top end.}
+\control{Reeds}{Edge and Memory make the reversals short and bright. Try an envelope into EDGE.}
+\control{Metallic tones}{Ring adds sidebands around the played notes. Tune B with Ratio or use another oscillator at RING IN.}
+\control{Strong feedback}{The two windings bend each other deeply. Pull Couple back toward center to recover the underlying interval.}
+\subsection{Factory presets}
+\control{Open fifth}{Listen to A and B for clean sines. Raise Drive and Edge, then add Couple.}
+\control{Split winding}{Both cores start in unison. Send a second oscillator into RING IN and change its pitch while listening to MAIN.}
+\control{Reverse current}{Try the inverted feedback through Hertz. Modulate Couple gently with Radian.}
+\control{Glass wire}{Use a short VCA envelope with this 1:3 pair. Send a second copy to DAMP to soften the attack.}
+\control{Iron reed}{Listen to the induction pulses. Reduce Memory to hear how the core changes direction.}
+\control{Capture range}{Follow the tuning exercise on page~\pageref{capture} to hear the oscillators lock and release.}
+\links
+\end{document}

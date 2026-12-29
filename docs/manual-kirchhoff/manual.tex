@@ -1,0 +1,135 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\manualname}{Kirchhoff}
+\newcommand{\manualversion}{2.3.0}
+\usepackage{arhythmetic-manual}
+\begin{document}
+\guide{Four-channel stereo mixer}{31}
+Kirchhoff combines four stereo strips and a stereo effects return. Each strip has a fader, balance, a short stereo delay and an effects send. Start with a dry mix so you can hear where each source sits.
+\begin{enumerate}
+\item Connect \textbf{MAIN L} and \textbf{MAIN R} to your listening path. Bring MASTER down before connecting sources.
+\item Patch a mono voice to channel 1 \textbf{L/M}. Connect Weber's L/M and R to channel 2 L/M and R. Leave the CV inputs empty.
+\item Center both Pan knobs. Turn Width and Send fully down. Set both channel faders to 0 dB, then slowly raise MASTER.
+\item Lower the louder strip until both parts are easy to hear. Press SOLO on each in turn, then clear both solos to check the balance.
+\end{enumerate}
+\subsection{Find your way around}
+Read each numbered strip from top to bottom. The audio pair feeds Pan, Width and Send controls, followed on the panel by a fader, meter, SOLO and MUTE. The four CV sockets at the bottom belong to that strip. The rightmost column holds the effects connections at the top and the main outputs below the master meters.
+
+\topic{Channel strips and meters}
+\flow{L/M and R \go Width on right \go Pan and level \go strip meter\\[4pt]
+Default post-fader pair \go main mix and channel Send}
+\subsection{Connect a source}
+\control{Mono}{L/M feeds both sides when R is empty. Inserting a cable into R breaks that connection, even if the cable carries silence. R alone feeds only the right side.}
+\control{Stereo}{Use both inputs to preserve the pair. Each jack adds all its polyphonic voices together. A dense chord can be much louder than a single note. Leave headroom before bringing in the other strips.}
+\control{Level}{Channel faders and MASTER span silence to $+6$ dB and start at 0 dB. At 0 dB the fader passes the incoming voltage unchanged. A $+6$ dB setting nearly doubles it.}
+\subsection{Audition a part}
+SOLO selects one or more strips. As soon as any SOLO is on, only soloed strips can pass. MUTE silences its strip even when soloed. Both affect the dry mix and the send. If the only soloed strip is muted, all four strips are silent. The return can still be audible. Rack saves both switches with the patch.
+\subsection{Read the peaks}
+A strip meter follows the louder side after balance and level. The master pair shows left and right independently after the return and MASTER. Each segment represents 3 dB.
+\begin{center}
+\begin{tabular}{lll}\toprule
+Segment & Relative peak & Approximate voltage\\\midrule
+Lower yellow & $-3$ dB & 3.54 V\\
+Upper yellow & 0 dB & 5 V\\
+First red & $+3$ dB & 7.06 V\\
+Top red & $+6$ dB & 9.98 V\\\bottomrule
+\end{tabular}
+\end{center}
+The white line holds a peak for one second. With the bus controls down, Kirchhoff leaves the output unclipped. Two identical 5 V peaks arriving together at unity can sum to 10 V. Lower MASTER if the next module runs out of headroom. Lower individual channels if the effects input is also too hot.
+
+\topic{Stereo placement and CV}
+\subsection{Balance left and right}
+Pan starts centered, with both sides at full level. Turning right attenuates the left side while leaving the right side unchanged. Halfway right gives half the left voltage. At hard right, material unique to the left channel disappears. To move a mono sound across the whole field, use L/M alone.
+\subsection{Add a time difference}
+Width delays only the right side by 0--40 ms. At zero, the sides remain aligned. Start with a mono percussion loop and raise Width to 5 ms. Listen on headphones, then try 30 ms. The right hit may begin to sound separate.
+\begin{center}
+\begin{tikzpicture}[x=.24cm,y=.75cm]
+\foreach \t in {0,10,20,30,40}{
+\draw[gray!40] (\t,-.2)--(\t,2.3);
+\node[below,font=\small] at (\t,-.2) {\t\ ms};}
+\foreach \y/\start/\side in {1.4/0/L,0/10/R}{
+\node[left] at (-1,\y) {\side};
+\draw[manualInk] (0,\y)--(40,\y);
+\draw[manualAccent,very thick] (\start,\y)--++(0,.8)--++(1,-.8);}
+\end{tikzpicture}
+
+{\small A mono hit at center with Width set to 10 ms.}
+\end{center}
+Check the result in mono. Mixing a delayed copy with the original cancels some frequencies and reinforces others. Reduce Width toward zero if the sound becomes hollow. Turning Width or modulating it with CV bends pitch. Randomize and factory presets crossfade the old and new delays over 8 ms.
+\subsection{Modulate a strip}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Jack & Response\\\midrule
+PAN & Adds to Pan. From center, $-10$ V reaches hard left and $+10$ V reaches hard right.\\
+LEVEL & At 5 V, Linear passes 50\% of the fader level and Equal power passes about 71\%.\\
+WIDTH & Scales the delay. At 5 V a 20 ms setting becomes 10 ms.\\
+SEND & Scales the Send knob. At 0 V the strip stays dry.\\\bottomrule
+\end{tabularx}
+\end{center}
+The last three jacks default to 10 V and stop at 0 and 10 V. Turn the associated control up first. Kirchhoff smooths a full-range move over about 5 ms.
+
+\topic{Shape the mix bus}
+\flow{Strips + Crosstalk + return \go Glue \go Drive \go MASTER}
+Start with the three Mix Bus knobs fully down for clean summing. The bus leaves SEND L/R unchanged. Feed a drum loop to channel 1 and a sustained chord to channel 2. Set the combined peaks just into the red with MASTER at unity.
+\subsection{Listen for interaction}
+\control{Crosstalk}{Pan the two strips apart. Turn up Crosstalk to hear the high end of each part in the other speaker. Each strip feeds up to 5\% of its high-passed signal to each immediate neighbor. The signal follows both faders and the receiving strip's pan. Mute or solo to isolate a strip.}
+\control{Glue}{Turn clockwise to soften loud passages. The louder side controls both channels, with a 10 ms attack and 200 ms release. At full Glue, a sustained peak 6 dB above 5 V settles to 3 dB above it.}
+\control{Drive}{Raise Drive to round peaks and bring out quieter notes. The curve keeps a 5 V peak at 5 V. Adjust MASTER to match listening levels as you compare settings.}
+\subsection{Watch the mix}
+The four colored arcs around Drive follow strip peaks before Crosstalk. Read clockwise from the top left, starting with channel 1. An arc fills at 5 V. The colored fader tracks show gain after level CV, mute and solo. Pink dots show knob positions after modulation. DRIVE, XTALK and GLUE each add 10 percentage points per volt, limited to 0--100\%.
+\subsection{Check mono compatibility}
+Correlation compares MAIN L and R. Identical signals read $+1$. Unrelated signals tend toward zero. Silence also centers the meter. A reading near $-1$ indicates opposite polarity and possible cancellation in mono. Reduce Width and listen to the mono sum.
+
+\topic{Share a stereo effect}
+\flow{Default tap after each fader \go Send knob \go SEND L/R\\[4pt]
+SEND L/R \go external effect \go RETURN L/R \go Return knob\\[4pt]
+Dry mix + return \go Glue \go Drive \go MASTER \go MAIN L/R}
+\subsection{Patch a shared reverb}
+\begin{enumerate}
+\item Start with all Send knobs down. Cable the top-right SEND pair to a stereo reverb. Patch the reverb's outputs back into the RETURN pair directly below.
+\item Set the reverb to fully wet. Kirchhoff already supplies the dry sound. A second dry copy through the effect may raise the level or cause phase cancellation.
+\item Set Return to unity, fully clockwise. Bring up Send on the first strip until you hear the space behind it. Add a smaller send from a second strip to place both in the same room.
+\item Lower the first strip fader. Its dry signal and feed to the reverb fall together. Listen to the existing tail die away.
+\end{enumerate}
+\subsection{Choose the right level control}
+\control{Send}{Each knob ranges from silence to unity. By default the send follows the fader and LEVEL CV. Right-click and select a channel under \textbf{Pre-fader sends} to bypass both. Pull its fader down for a wet-only effect. Pan, Width, mute, solo and SEND CV still apply. MASTER never affects SEND.}
+\control{Return}{Both return jacks sum polyphonic voices. With only RETURN L connected, its signal feeds both sides. Return starts at unity and can fade the effect to silence while leaving its input running. The return never feeds the send internally.}
+\control{MASTER}{Controls the combined dry and returned signals. Bringing it down silences MAIN while the effect continues to receive audio.}
+\subsection{Use a mono processor}
+For a centered mono strip with Width at zero, either SEND side carries the same audio. Feed one to the processor and return it to RETURN L. For a stereo mix, sum the two sends externally before the mono effect if you need material from both sides.
+
+\topic{Factory presets and starting over}
+Right-click Kirchhoff to load a factory preset. Presets replace the mix, including MASTER, solos, mutes and send routing. Turn down your listening level before switching. Patched CV stays active.
+
+\subsection{Place four parts}
+\control{Four voice stage}{Patch the wider pair of voices to 1 and 2, then put the two leads on 3 and 4. The outer pair sits 60\% left and right, the inner pair 22\%. Width and the bus effects stay off for a clean mono check.}
+\control{Drum bus}{Use 1 for kick, 2 for snare and 3 and 4 for percussion. The center stays solid while the top end spreads out. Turn Glue down from 80\% to compare how simultaneous hits sit together.}
+\control{Wide keys}{Keep bass and lead on 1 and 4. Feed two mono voices to 2 and 3 for 6 and 11 ms of right-side delay. Listen in mono as you reduce Width if the chord loses body.}
+
+\subsection{Patch an effect or crossfade}
+\control{Shared space}{Connect a fully wet reverb between SEND and RETURN. Channel 1 gets the least reverb and 3 gets the most. Lower a fader to bring its dry sound and its reverb feed down together.}
+\control{Wet only on channel one}{Connect the effect first. Channel 1 has a pre-fader send at unity and its fader down. Without a return it is silent at MAIN. Raise its fader to add dry signal or mute it to stop feeding the effect.}
+\control{Equal power crossfade}{Connect unrelated loops to 1 and 2. Feed LEVEL 1 a 0--10 V ramp and LEVEL 2 its complement. Without CV both play at unity. At the midpoint each passes about 71\%.}
+
+\subsection{Randomize and Initialize}
+\control{Randomize}{Pairs 1--2 and 3--4 pan in opposite directions. Strips with R empty get zero or 2--10 ms of Width. Drive, Crosstalk and Glue vary too. Levels, sends, mutes, solos, return and menu choices stay put. A muted strip stays muted.}
+\control{Initialize}{Restores unity strip, return and master levels, centered pans, linear LEVEL CV and post-fader sends. It clears mute, solo, delay history and meters. Width, sends and bus effects start at zero. All connected sources can sound together.}
+
+\topic{Patches and troubleshooting}
+\subsection{Throw one hit into a delay}
+Set a delay to fully wet and connect it through SEND and RETURN. Raise a strip's Send, then patch a 0--10 V envelope to its SEND CV jack. Trigger the envelope only on the hit you want to repeat. A short release cuts the feed before the next hit while the existing echoes continue. Fade Return to end the echoes early.
+\subsection{Crossfade two loops}
+\begin{enumerate}
+\item Patch two Webers to separate strips. Match their levels with the CV sockets empty. Center Pan and leave Width down.
+\item Send a 0--10 V triangle to the first LEVEL input and its complement (10 V minus the triangle) to the second.
+\item Right-click and choose \textbf{Level CV response} $\to$ Equal power for unrelated loops. At 5 V each strip passes 71\% instead of 50\%. This affects all four LEVEL inputs. Use Linear for identical copies to avoid a bump in the middle.
+\end{enumerate}
+\subsection{Add a fifth stereo source}
+With the effect disconnected, patch a stereo source into RETURN L/R. Return controls its level and MASTER controls the full mix. This source stays audible during solos. Turn Return down when you need to hear a strip alone.
+\clearpage
+\subsection{Trace a missing signal}
+\panelreference
+\control{No strip activity}{Clear all solos and mutes. Unplug LEVEL CV and raise the fader. Check the L/M input and center Pan.}
+\control{Strip meter moves but one side is silent}{Check both MAIN cables and the master meters. Remove any silent cable from R on a mono strip.}
+\control{Dry signal only}{Raise the strip Send, remove SEND CV and check for audio at the effect input. Follow its outputs back to RETURN and raise Return.}
+\links
+\end{document}

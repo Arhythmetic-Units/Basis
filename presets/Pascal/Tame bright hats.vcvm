@@ -1,0 +1,27 @@
+{
+  "plugin": "ArhythmeticUnits-Basis",
+  "model": "Pascal",
+  "version": "2.2.0",
+  "params": [
+    {"id": 0, "value": -0.39794},
+    {"id": 1, "value": 1.8129134},
+    {"id": 2, "value": 3},
+    {"id": 3, "value": 0.1778279},
+    {"id": 4, "value": 1},
+    {"id": 5, "value": 1},
+    {"id": 6, "value": 1},
+    {"id": 7, "value": 0},
+    {"id": 8, "value": 1},
+    {"id": 9, "value": 0},
+    {"id": 10, "value": 0},
+    {"id": 11, "value": 350},
+    {"id": 12, "value": 0},
+    {"id": 13, "value": 0},
+    {"id": 14, "value": 0},
+    {"id": 15, "value": 1},
+    {"id": 16, "value": 0},
+    {"id": 17, "value": 0},
+    {"id": 18, "value": -2}
+  ],
+  "data": {"env_mode": 1, "env_band": 4, "is_peak_metering": true}
+}

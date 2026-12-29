@@ -1,0 +1,165 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\manualname}{Pascal}
+\newcommand{\manualversion}{2.3.0}
+\usepackage{arhythmetic-manual}
+\begin{document}
+\guide{Compressor \& expander}{20}
+Pascal controls the distance between loud and quiet sounds. Try it first on a drum loop with a sharp attack and a long decay.
+\begin{enumerate}
+\item Patch the loop to \textbf{IN} and listen to \textbf{OUT}. Leave \textbf{SIDE} empty. Select Comp, Down, Hard and Manual.
+\item Start with Input Gain and Makeup at 0 dB, Mix at 100\% and Ratio at 4:1. Lower Threshold from 0 dB until the cyan ring lights on each hit.
+\item Move Attack from its 0.5 ms default to 10 ms. Listen for the initial strike returning. Raise Release from 50 ms until you hear the next hit getting quieter, then back off.
+\item Raise Makeup to match the loudness you hear in bypass. Switch bypass on and off to compare the shape of the hits.
+\end{enumerate}
+\subsection{Read the panel}
+The cyan ring around Threshold fills at 12 dB of gain change in either direction. The colored rings show RMS level after Input Gain, after wet processing and at the final output, respectively. Red starts at 5 V RMS. Short peaks can cross 5 V before you see red.
+
+\topic{Choose a curve}
+\textbf{Comp} brings levels closer together. \textbf{Expand} pulls them apart. Down always cuts and Up always boosts. The plots show the settled output for a steady input with no external sidechain, a hard knee, unity trims and a fully wet mix.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\y/\mode/\points in {
+0/4.4/Comp Down/{(0,0)--(2,2)--(4,2.5)},
+6/4.4/Comp Up/{(0,1.5)--(2,2)--(4,4)},
+0/0/Expand Down/{(1.5,0)--(2,2)--(4,4)},
+6/0/Expand Up/{(0,0)--(2,2)--(2.5,4)}}{
+\begin{scope}[shift={(\x,\y)},x=1cm,y=.79cm]
+\draw[gray!55] (0,0) rectangle (4,4);
+\draw[gray,dashed] (0,0)--(4,4);
+\draw[gray!60] (2,0)--(2,4) (0,2)--(4,2);
+\draw[manualAccent,very thick] \points;
+\node[above,font=\small\bfseries] at (2,4) {\mode};
+\foreach \i/\v in {0/-24,2/-12,4/0}{
+\node[below,font=\scriptsize] at (\i,0) {$\v$};
+\node[left,font=\scriptsize] at (0,\i) {$\v$};}
+\end{scope}}
+\end{tikzpicture}
+
+{\small Input dB across, output dB up. Dashed line shows unity.\\Threshold $-12$ dB, Ratio 4:1. Steeper lines mean greater contrast.}
+\end{center}
+\control{Comp Down}{A peak at $-4$ dB sits 8 dB above threshold. Divide that distance by four to get $-10$ dB out.}
+\control{Comp Up}{A tail at $-20$ dB rises to $-14$ dB. Room tone comes up too.}
+\control{Expand Down}{A tail at $-14$ dB falls to $-20$ dB. Use this to shorten a decay.}
+\control{Expand Up}{A hit at $-10$ dB rises to $-4$ dB. Leave headroom.}
+Ratio runs from 2:1 to 10:1. Gain change stops at $+12$ or $-60$ dB. Soft rounds the transition across the 6 dB centered on Threshold.
+
+\topic{Audio path and sidechain}
+\flow{IN \go Input Gain \go look-ahead delay \go dry path\\[4pt]
+Full and split dynamics \go Bands \go Drive \go Tone \go wet path\\[4pt]
+Dry and wet \go Mix \go output clipping \go OUT}
+\subsection{What the detector hears}
+An empty SIDE takes its signal from IN before Input Gain. A cable replaces that feed. The detector treats 5 V as 0 dB, so a steady 2.5 V magnitude reads about $-6$ dB. Input Gain changes both audio paths while the detector keeps the same reference.
+
+Right-click \textbf{Detector}. RMS measures the last millisecond. Peak rises immediately and decays with a 1 ms time constant. Smooth tracks power with a 2 ms rise and 30 ms fall to reduce flutter on bass. The colored rings always show RMS.
+\subsection{Match the wet level}
+\control{Manual}{Makeup adds 0 to 12 dB to the wet path. Set it with Mix fully wet, then blend back some dry signal for parallel compression.}
+\control{Auto}{Pascal applies the opposite of the curve's gain at 0 dB, within $\pm12$ dB. At the settings on the previous page, Comp Down takes 0 dB to $-9$ dB, so Auto adds 9 dB. Expand Up can cause Auto to turn the signal down. Check loudness by ear.}
+\control{Mix}{At 50\% each path contributes half its voltage. Even at 0\%, Input Gain, look-ahead and output clipping remain active. Rack bypass routes IN directly to OUT.}
+\subsection{Control voltages}
+CV offsets the knobs. Pink dots show the result on the right half of the panel. With Input Gain fully down, GAIN CV cannot bring back the signal.
+\begin{center}
+\begin{tabular}{lll}\toprule
+Jack & Change per volt & Limits\\\midrule
+THR & 4 dB & $-40$ to 0 dB\\
+RATIO & 0.8 added to the ratio & 2:1 to 10:1\\
+GAIN & 2 dB & $+6$ dB maximum\\
+MIX & 10 percentage points & 0 to 100\%\\
+HP & 50 Hz & Off to 500 Hz\\
+GAP & 1.2 & 0 to 12\\
+DRIVE & $0.4\times$ & Off to $4\times$\\
+TONE & 1.2 dB & $-6$ to $+6$ dB\\
+BANDS & 10 percentage points & 0 to 100\%\\
+LOW, MID, HIGH & 2.4 dB & $-12$ to $+12$ dB\\\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Timing and envelope output}
+\subsection{Follow the gain}
+Attack (0.1--1000 ms) sets how quickly processing gets stronger. Release (1--1000 ms) sets how quickly it relaxes. In downward expansion, Attack closes down on a fading note and Release lets the next note through. When switching between cut and boost, Pascal returns to unity first.
+
+Right-click to choose \textbf{Attack shape} and \textbf{Release shape} separately. Times refer to a 12 dB move toward a fixed target.
+\begin{itemize}
+\item \textbf{Logarithmic} starts quickly and eases into the target. Both shapes start here on a new module.
+\item \textbf{Linear} moves at a constant rate in dB. A 6 dB move takes half the indicated time.
+\item \textbf{Exponential} starts slowly and speeds up near the target.
+\end{itemize}
+\control{Look-ahead}{Off is immediate. Choose 1 or 10 ms to delay both audio paths while the detector responds to the live signal. This can catch an early peak. Mixing OUT with an undelayed copy elsewhere can color the sound.}
+\control{Output clipping}{None leaves peaks unrestricted. Hard cuts off at $\pm5$ V. Soft rounds peaks toward the same limits and can color quieter signals too. Both act after Mix.}
+\subsection{Send motion to another module}
+Right-click \textbf{ENV output} to choose what leaves ENV. Makeup and Mix have no effect on this voltage.
+\control{Gain change}{The default sends 0 V at rest and 10 V for 12 dB or more of cut or boost. A 6 dB reduction gives 5 V.}
+\control{Detector}{The measured sidechain level reaches 10 V at 5 V and stays there for higher levels. Use this as an envelope follower even with Mix dry.}
+\control{Gain (10 V at unity)}{The gain multiplier gives about 5 V at $-6$ dB and nearly 40 V at $+12$ dB. Attenuate before patching a sensitive destination.}
+
+\topic{Shape three bands}
+\subsection{Keep the bass from pulling everything down}
+Start with a loop that has a heavy kick and crisp hats. Choose Comp Down, Ratio 4:1 and a fully wet Mix. Leave Gap and Drive at zero and Tone centered. Lower Threshold until the hats dip on each kick.
+
+\control{Side HP}{Raise it to 100 Hz. The detector hears less bass while the audio keeps its low end. The filter works on both the internal feed and an external SIDE cable. The first 20 Hz of travel fades in the filter. Above that, the knob sets its cutoff up to 500 Hz.}
+\control{Bands}{Return Side HP to zero and turn Bands from 0 to 100\%. The kick can now compress the low end while the hats keep playing. Intermediate settings blend the full-band and three-band results before Drive.}
+\control{Low, Mid, High}{Two gentle crossovers at 150 Hz and 2.5 kHz split both audio and detector. The three bands share the panel settings but follow their own envelopes. Each trim adds or subtracts up to 12 dB after dynamics. At zero Bands these trims have no effect.}
+\control{Tone}{After Drive, turn left to lift lows and soften highs, or right for a brighter edge. At either extreme the shelves move 6 dB in opposite directions around 1 kHz. Center is flat.}
+
+\subsection{Read the four meters}
+Full, Low, Mid and High each show the amount of gain change before trim and makeup. Cyan rises above the line for boost. Amber falls below it for cut. Each segment represents 2 dB. All four run even when Bands selects just one path, so you can compare before turning the knob.
+
+Bands also blends the Threshold ring and Gain change output toward the largest change in any band. In Gain mode it blends toward the mean of the three gain multipliers. With \textbf{ENV source} set to Follow Bands, Detector uses the full signal after Side HP. Choose Full, Low, Mid or High to tap one path in any ENV mode, even at zero Bands. Try Low with Smooth and Detector to drive a filter from a kick while passing the whole loop dry.
+
+\subsection{Accent a moving bass}
+Set Bands to 80\% and Mid to $-3$ dB. Send a 2.5 V accent to MID for a 6 dB swing. Raise Drive to $2\times$ and turn Tone slightly left if the new harmonics crowd the hats.
+
+\topic{Bring out the texture between hits}
+Patch a moving bass line or a drum break to \textbf{IN}. Leave \textbf{SIDE} empty. Start with Comp Down, Hard, Manual, both gains at 0 dB and Mix fully wet. Set Threshold to $-12$ dB, Ratio to 4:1, Attack to 5 ms and Release to 50 ms.
+
+\subsection{Hold peaks and lift tails}
+Set \textbf{Gap} to 6. Listen for the buzz as a bass note fades or the room behind a snare. Pascal now cuts above $-12$ dB and boosts below $-18$ dB. Between those levels the hard knee leaves the signal alone once the gain settles.
+\begin{center}
+\begin{tabular}{lll}\toprule
+Input & Gain change & Output before makeup\\\midrule
+$-4$ dB & $-6$ dB & $-10$ dB\\
+$-15$ dB & 0 dB & $-15$ dB\\
+$-26$ dB & $+6$ dB & $-20$ dB\\\bottomrule
+\end{tabular}
+\end{center}
+From 0 to 6, Gap fades in the second curve at a fixed 6 dB separation. Raise \textbf{Gap} to 12 to leave more of the decay alone. With \textbf{Up}, the knob sets the lower threshold and the second threshold sits above it. Both sides share Ratio, Knee, Attack and Release. Expand ignores the gap setting. For kick ducking, leave this option off so a quiet SIDE cannot boost the bass.
+
+\subsection{Blend in grit}
+Set \textbf{Drive} to \textbf{2$\times$}. Turn Mix down to dry and bring it back slowly. Try \textbf{4$\times$} to bring out more harmonics. Both curves preserve a 2.5 V magnitude, lift smaller signals and round larger peaks. Makeup drives the saturation. The wet ring shows the result and ENV still follows the dynamics before makeup.
+
+Set Mix to 25\% and patch a 5 V accent envelope to MIX. The accented hits reach 75\% wet. For a clean sub, mix a separate sine below the processed bass outside Pascal. Drive at zero leaves the signal clean.
+
+\topic{Factory presets and starting over}
+Right-click Pascal to load a factory preset. Start with the CV inputs empty. The threshold examples assume 5 V peaks. Lower Threshold for a quieter source and watch the cyan ring.
+
+\subsection{Choose a starting sound}
+\control{Kick pocket}{Patch bass to IN and a kick to SIDE. Peak detection and 1 ms of look-ahead catch the strike. A steady 5 V key settles at 9 dB of cut. Adjust Release from 120 ms until the bass returns in time.}
+\control{Parallel drum lift}{Try a drum break. A 10 ms attack keeps the initial hit, while Gap and Drive lift the room underneath. Mix starts at 45\%. Turn it down if the space between hits gets too loud. ENV reports high-band gain change.}
+\control{Quiet detail}{Leave SIDE empty. Upward compression brings out finger noise and long decays. A 1 ms look-ahead and fast release keep the boost off the next strike. Raise Mix from 30\% for more detail.}
+\control{Short room}{Feed in a ringing snare. Expansion at 2.5:1 shortens the tail below $-22$ dB. A 1 ms look-ahead lets the next hit through. The 10\% dry path keeps a little of the original tail.}
+\control{Tame bright hats}{Use on a full beat. The three bands react independently, with a 2 dB cut on top. Watch the High meter and adjust High to taste. The other two bands can still compress.}
+\control{Bass follower}{IN passes dry. The low band drives ENV through the Smooth detector. Patch ENV to Kirchhoff's SEND CV, turn up Send and listen for low notes feeding the effect. Patch SIDE to follow a separate source.}
+
+\subsection{Randomize and Initialize}
+\control{Randomize}{Try gentle compression, a slower attack with Drive, or downward expansion. Each roll keeps 20--55\% dry, limits manual makeup to 3 dB and leaves Input Gain and all right-click options alone. Check ENV source and look-ahead if you started from a preset.}
+\control{Initialize}{Restores full-band downward compression at 4:1 with a 0 dB threshold, unity gains, RMS detection and a fully wet mix. ENV returns to Gain change and Follow Bands. Delay, clipping and coloration switch off. Signals above 5 V RMS can still compress.}
+
+\topic{Patches and troubleshooting}
+\subsection{Make room for a kick}
+\begin{enumerate}
+\item Patch a sustained bass to IN and a kick to SIDE. Route the kick separately to your mixer if you want to hear it alongside OUT.
+\item Set Comp Down, 4:1, Manual, 100\% wet. Start at $-12$ dB Threshold, 1 ms Attack and 120 ms Release.
+\item Watch the cyan ring. Lower Threshold for a deeper dip. Set Release so the bass returns just before the next kick.
+\item For a brighter recovery, patch ENV in Gain change mode to Hertz's FM jack. Turn the FM amount slightly left of center. The bass darkens during the dip and opens up as it returns.
+\end{enumerate}
+\subsection{Shorten a noisy tail}
+Leave SIDE empty. Choose Expand Down, 2:1 and Soft. Raise Threshold from its lowest setting until the noise between notes recedes. If the first syllable of each note disappears, shorten Release. If the tail cuts off abruptly, lengthen Attack or lower Ratio.
+\subsection{Keep the strike, lift the room}
+Select Comp Up and set Threshold just below the main hits. Begin with Mix dry and gradually add the raised decay. If noise swells in the gaps, lower Threshold or reduce Mix.
+\clearpage
+\subsection{When the result surprises you}
+\panelreference
+\control{No gain change}{Check SIDE for a silent cable. A new module starts at 0 dB Threshold. Lower it for downward compression of quieter material.}
+\control{Cyan ring full but the cut keeps getting deeper}{The ring and Gain change voltage stop at 12 dB. Reduction can continue to 60 dB.}
+\control{Makeup seems stuck}{Select Manual and raise Mix. Auto replaces the knob setting and neither mode adds gain to the dry path.}
+\links
+\end{document}
